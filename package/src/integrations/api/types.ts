@@ -1,4 +1,8 @@
 import { Options as CorsOptions } from '@middy/http-cors'
+import { Options as SecurityOptions } from '@middy/http-security-headers'
+import { Options as EncodingOptions } from '@middy/http-content-encoding'
+import { Options as RequestContentOptions } from '@middy/http-content-negotiation'
+import { Options as ResponseContentOptions } from '@middy/http-response-serializer'
 import { Context, FuncyOptions } from '@core'
 import { APIGatewayProxyStructuredResultV2 } from 'aws-lambda'
 // WORKAROUND: Found a strange behaviour where linking via alias will break implicit typing..
@@ -168,86 +172,4 @@ export interface ApiParser<TResponse, TRequest, TPath, TQuery> {
    * @default 'error'
    */
   validateResponses?: 'never' | 'warn' | 'error'
-}
-
-// NOTE: Not exported from middy packages
-interface SecurityOptions {
-  dnsPrefetchControl?: {
-    allow?: boolean
-  }
-  frameOptions?: {
-    action?: string
-  }
-  poweredBy?: {
-    server: string
-  }
-  strictTransportSecurity?: {
-    maxAge?: number
-    includeSubDomains?: boolean
-    preload?: boolean
-  }
-  downloadOptions?: {
-    action?: string
-  }
-  contentTypeOptions?: {
-    action?: string
-  }
-  originAgentCluster?: boolean
-  referrerPolicy?: {
-    policy?: string
-  }
-  xssProtection?: {
-    reportUri?: string
-  }
-  contentSecurityPolicy?: Record<string, string>
-  crossOriginEmbedderPolicy?: {
-    policy?: string
-  }
-  crossOriginOpenerPolicy?: {
-    policy?: string
-  }
-  crossOriginResourcePolicy?: {
-    policy?: string
-  }
-  permissionsPolicy?: Record<string, string>
-  permittedCrossDomainPolicies?: {
-    policy?: string
-  }
-  reportTo?: {
-    maxAge?: number
-    default?: string
-    includeSubdomains?: boolean
-    csp?: string
-    staple?: string
-    xss?: string
-  }
-}
-
-interface EncodingOptions {
-  br?: any
-  gzip?: any
-  deflate?: any
-  overridePreferredEncoding?: string[]
-}
-
-interface RequestContentOptions {
-  parseCharsets?: boolean
-  availableCharsets?: string[]
-  parseEncodings?: boolean
-  availableEncodings?: string[]
-  parseLanguages?: boolean
-  availableLanguages?: string[]
-  parseMediaTypes?: boolean
-  availableMediaTypes?: string[]
-  failOnMismatch?: boolean
-}
-
-interface ResponseContentSerializerHandler {
-  regex: RegExp
-  serializer: (response: any) => string | { body: any; [key: string]: any }
-}
-
-interface ResponseContentOptions {
-  serializers: ResponseContentSerializerHandler[]
-  defaultContentType?: string
 }

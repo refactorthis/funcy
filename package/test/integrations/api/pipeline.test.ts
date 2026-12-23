@@ -6,21 +6,23 @@ import { logger } from '../../mocks/logger.mock'
 
 describe('pipeline', () => {
   it('should enable security headers if specified', async () => {
-    const event: any = { ...events.payloadV2 }
-    const disabled = api({
-      handler: () => res.ok(),
-    })
+    // NOTE: fresh event per invocation — middy's normalizer middlewares mutate the event
+    const handler = () => ({ ...res.ok(), headers: { 'X-Powered-By': 'myserver' } })
 
-    const r1 = await disabled(event, ctx())
-    expect(r1.headers?.['X-Powered-By']).toBeUndefined()
+    // without the security middleware, response headers pass through untouched
+    const disabled = api({ handler })
+    const r1 = await disabled({ ...events.payloadV2 }, ctx())
+    expect(r1.headers?.['X-Powered-By']).toBe('myserver')
 
-    const enabled = api({
-      http: { security: { poweredBy: { server: 'myserver' } } },
-      handler: () => res.ok(),
-    })
+    // with the security middleware, identifying headers are stripped by default (middy v7)
+    const enabled = api({ http: { security: {} }, handler })
+    const r2 = await enabled({ ...events.payloadV2 }, ctx())
+    expect(r2.headers?.['X-Powered-By']).toBeUndefined()
 
-    const r2 = await enabled(event, ctx())
-    expect(r2.headers?.['X-Powered-By']).toBe('myserver')
+    // opting out of poweredBy stripping preserves them
+    const preserved = api({ http: { security: { poweredBy: false } }, handler })
+    const r3 = await preserved({ ...events.payloadV2 }, ctx())
+    expect(r3.headers?.['X-Powered-By']).toBe('myserver')
   })
 
   it('should enable full input/output logging if debug mode', async () => {
