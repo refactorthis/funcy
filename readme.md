@@ -65,10 +65,10 @@ export const create = api({
     request: CreateCustomerRequest, // zod or yup schema
     response: CreateCustomerResponse, // zod or yup schema
   },
-  handler: async ({ request }) = {
+  handler: async ({ request }) => {
     const response = await Customer.create(request)
     return res.ok(response)
-  }
+  },
 })
 ```
 
@@ -114,11 +114,11 @@ export const handler = api({
     request: MyRequest, // zod or yup schema
     response: MyResponse, // zod or yup schema
   },
-  handler: async({ request }) = {
+  handler: async ({ request }) => {
     // request is the strongly typed request body
     // response is also validated and strongly typed
     return res.ok(response)
-  }
+  },
 })
 ```
 
@@ -152,14 +152,14 @@ export const handler = api({
     path: PathSchema,
     query: QueryStringSchema,
   },
-  handler: async({ request, path, query, authorizer }) = {
+  handler: async ({ request, path, query, authorizer }) => {
     // request is the strongly typed request body
     // path is the strongly typed url path
     // query is the strongly typed query string
     // authorizer is the strongly typed authorizer context as specified in my-api.ts
     // responseType is the strongly typed response type
     return res.ok(responseType)
-  }
+  },
 })
 ```
 
@@ -178,10 +178,10 @@ export const handler = api({
     request: CreateCustomerRequest,
     response: CreateCustomerResponse,
   },
-  handler: async ({ request }) = {
+  handler: async ({ request }) => {
     const response = await Customers.create(request)
     return res.created(response)
-  }
+  },
 })
 
 // get
@@ -190,10 +190,10 @@ export const handler = api({
     path: GetResourcePath,
     response: GetCustomerResponse,
   },
-  handler: async ({ request, path }) = {
+  handler: async ({ request, path }) => {
     const response = await Customers.get(path.id)
     return res.ok(response)
-  }
+  },
 })
 
 // list
@@ -201,11 +201,11 @@ export const handler = api({
   parser: {
     query: ListQueryStringValidator,
   },
-  handler: async ({ request, query }) = {
+  handler: async ({ request, query }) => {
     const { skip, take } = query
     const items = await Customers.list(skip, take)
     return res.ok({ items, skip, take })
-  }
+  },
 })
 
 // update
@@ -215,10 +215,10 @@ export const handler = api({
     response: UpdateCustomerResponse,
     path: GetResourcePath,
   },
-  handler: async ({ request, path }) = {
+  handler: async ({ request, path }) => {
     const response = await Customers.update(path.id, request)
     return res.ok(response)
-  }
+  },
 })
 ```
 
@@ -229,12 +229,14 @@ funcy is built to be agnostic of schema library. At this time funcy supports:
 - [zod](https://github.com/colinhacks/zod)
 - [yup](https://github.com/jquense/yup)
 
-## Performance Comparisons
+## Performance
 
-funcy
-Nest.js
-Express
-Koa
+> NOTE: updated benchmarks land with the 1.0 release — see [UPLIFT_PLAN.md](./UPLIFT_PLAN.md) Phase 4.
+
+funcy is a thin wrapper around [middy.js](https://github.com/middyjs/middy). The default
+pipeline adds only middleware you already know, so overhead over raw middy is minimal.
+We will publish reproducible cold-start, bundle-size, and handler-overhead benchmarks
+comparing raw handlers, raw middy, funcy, and Hono on Lambda in `bench/`.
 
 ## Roadmap
 
