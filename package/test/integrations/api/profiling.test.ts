@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from 'vitest'
-import { api, res } from 'package/src/integrations/api'
+import { api, res } from '@api'
 import * as events from '../../mocks/api-proxy-events'
 import { ctx } from '../../mocks/lambda-context'
-import type { Logger } from 'package/src/core'
+import type { Logger } from '@core'
 
 const sampleEvent = {
   ...events.payloadV2,
@@ -20,7 +20,7 @@ describe('Monitoring -> Profiling', () => {
   it('should output profile information if enabled', async () => {
     const logger = { debug: vi.fn(), error: vi.fn(), info: vi.fn() } as unknown as Logger
     const fn = api({
-      monitoring: { logger: () => logger, enableProfiling: true },
+      monitoring: { logger: logger, enableProfiling: true },
       handler: () => res.ok(),
     })
     const response = await fn(sampleEvent, ctx())

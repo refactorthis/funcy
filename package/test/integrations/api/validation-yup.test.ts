@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest'
-import { createApi, res } from 'package/src/integrations/api'
+import { createApi, res } from '@api'
 import * as events from '../../mocks/api-proxy-events'
 import { ctx } from '../../mocks/lambda-context'
 import { object, number, string } from 'yup'

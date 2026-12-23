@@ -1,4 +1,4 @@
-import { Logger } from 'package/src/core'
+import { Logger } from '@core'
 import { vi } from 'vitest'
 
 export const logger = (): Logger => ({

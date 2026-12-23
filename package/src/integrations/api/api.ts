@@ -6,7 +6,7 @@ import type {
 } from 'aws-lambda'
 import pipeline from './middleware/api.pipeline'
 import { FuncyApiOptions } from './types'
-import merge from 'lodash.merge'
+import { deepMerge } from '@core/merge'
 import { baseOptions } from '@core/defaults'
 
 const defaults: Omit<FuncyApiOptions, 'handler'> = {
@@ -58,7 +58,7 @@ export const createApi = <
 >(
   apiOpts?: Omit<FuncyApiOptions<any, any, any, any, TAuthorizer, TEvent>, 'handler'>,
 ) => {
-  apiOpts = merge({}, defaults, apiOpts)
+  apiOpts = deepMerge({}, defaults, apiOpts)
 
   /**
    * funcy api handler
@@ -73,7 +73,7 @@ export const createApi = <
   >(
     opts: FuncyApiOptions<TResponse, TRequest, TPath, TQuery, TAuthorizer, TEvent>,
   ) => {
-    opts = merge({}, apiOpts, opts)
+    opts = deepMerge({}, apiOpts, opts)
 
     return pipeline<TResponse, TRequest, TPath, TQuery, TAuthorizer>(opts).handler(
       (ev, context) => {

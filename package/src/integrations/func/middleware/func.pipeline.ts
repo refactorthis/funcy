@@ -1,4 +1,4 @@
-import { createPipeline } from 'package/src/core/middleware/pipeline'
+import { createPipeline } from '@core/middleware/pipeline'
 import { FuncOptions } from '../types'
 import { Context } from 'aws-lambda'
 

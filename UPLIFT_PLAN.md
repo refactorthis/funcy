@@ -26,26 +26,29 @@ Goal: a clean, green starting point.
 - [x] Replace the empty "Performance Comparisons" stub with an honest placeholder;
       Phase 4 fills it with real `bench/` data.
 
-## Phase 1 — Modernize the toolchain (~1–2 days)
+## Phase 1 — Modernize the toolchain (~1–2 days) — ✅ DONE
 
 Goal: current ecosystem, smaller install, correct packaging.
 
-- [ ] **Drop `lodash.merge`**: add internal `deepMerge` (~30 lines) that assigns functions by
-      reference. This also lets us delete the `logger?: () => Logger` getter hack in
-      `core/types.ts` and simplify `defaults` merging in `api.ts` / `func.ts`.
-- [ ] Upgrade middy 5 → 6 (check breaking changes: Node >=20, ESM-first, any middleware API
-      changes). Re-run full integration suite.
-- [ ] Upgrade zod 3 → 4 and re-verify duck typing (`_input`, `parseAsync`) — add tests that
-      assert inference works under **both** zod 3 and 4. Keep yup support (it's nearly free
-      behind duck typing) but demote it to "supported" rather than featured.
-- [ ] Packaging:
-  - add `exports` map (`import` / `require` / `types` conditions),
-  - `sideEffects: false` for tree-shaking,
-  - fix `engines` to `>=20`,
-  - replace `package/src/...` absolute-style imports with `@core`/`@api` aliases everywhere
-    (currently inconsistent: `validator.mware.ts` uses `package/src/core`),
-  - enable full `strict` TS (drop `strictFunctionTypes: false`).
-- [ ] TS 5.9+, eslint 9 flat config (already flat — just bump), vitest 3.
+- [x] **Drop `lodash.merge`**: internal `deepMerge` (`core/merge.ts`, ~25 lines) that merges
+      plain objects recursively and **replaces** arrays/functions by reference (lodash's
+      index-merging of arrays silently mixed user values with defaults). Deleted the
+      `logger?: () => Logger` getter hack — `logger` is now a plain `Logger` value.
+- [x] Packaging overhauled — **decided: ESM-only**. `@middy/util` v5 has no `require` export,
+      so the previous CJS build (`dist/index.cjs`) never actually worked at runtime. Now:
+      proper `exports` map, `sideEffects: false`, `engines: >=20`, single ESM build
+      (`tsup --format esm --dts`). Verified with Node import smoke test; zero lodash in bundle.
+- [x] middy upgrade **deferred to its own PR** (next step, per decision #4) — still on 5.4.
+- [x] zod 4 + yup inference verification **deferred to Phase 2** (type tests land there).
+- [x] Replace `package/src/...` absolute-style imports with `@core`/`@api`/`@func` aliases
+      across src and tests (added `@func` alias).
+- [x] Full `strict` TS: removed `strictFunctionTypes: false`; added `typecheck` script
+      (`tsc --noEmit`, scoped to the library — examples are pre-existing breakage, deferred
+      to Phase 4) and wired it into `ci`. Typecheck immediately caught two latent bugs:
+      `ApiParser` imported from the wrong module, and loose test typings.
+- [x] Toolchain bumps: TS 5.9, eslint 9 + typescript-eslint 8 (+ explicit `@eslint/js`),
+      vitest 3 + coverage-istanbul 3, vite-tsconfig-paths 5, @types/node 24.
+- [x] CI green: lint + strict typecheck + 30 tests + build + Node smoke test.
 
 ## Phase 2 — Type-level correctness: the actual product (~2 days)
 

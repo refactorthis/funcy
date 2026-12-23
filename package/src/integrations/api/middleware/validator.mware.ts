@@ -1,8 +1,8 @@
 import { MiddlewareObj, Request } from '@middy/core'
 import { createError } from '@middy/util'
 import { APIGatewayProxyEventV2, Context } from 'aws-lambda'
-import { Logger } from 'package/src/core'
-import { ApiParser } from 'package/src/core/parsers'
+import { Logger } from '@core'
+import { ApiParser } from '../types'
 
 const defaults = {
   logger: console,

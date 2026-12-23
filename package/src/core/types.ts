@@ -26,9 +26,7 @@ export interface FuncyOptions<TEvent = any, TResult = any> {
      *
      * @default console
      */
-    // When merging, lodash will attempt to merge console as an POJO, instead of assigning a new object.
-    // Using a fn 'getter' to work around this problem.
-    logger?: () => Logger
+    logger?: Logger
 
     /**
      * The log level.

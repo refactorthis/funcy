@@ -1,7 +1,7 @@
-import merge from 'lodash.merge'
+import { deepMerge } from '@core/merge'
 import pipeline from './middleware/func.pipeline'
 import { FuncOptions } from './types'
-import { baseOptions } from 'package/src/core/defaults'
+import { baseOptions } from '@core/defaults'
 
 const defaults: Omit<FuncOptions<any, any>, 'handler'> = {
   ...baseOptions,
@@ -26,7 +26,7 @@ const defaults: Omit<FuncOptions<any, any>, 'handler'> = {
 export const createFunc = <TEvent = any, TResult = any>(
   apiOpts?: Omit<FuncOptions<TEvent, TResult>, 'handler'>,
 ) => {
-  apiOpts = merge({}, defaults, apiOpts)
+  apiOpts = deepMerge({}, defaults, apiOpts)
 
   /**
    * funcy lambda function handler
@@ -34,7 +34,7 @@ export const createFunc = <TEvent = any, TResult = any>(
    * @returns wrapped handler
    */
   const handler = <TEvent = any, TResult = any>(opts: FuncOptions<TEvent, TResult>) => {
-    opts = merge({}, apiOpts, opts)
+    opts = deepMerge({}, apiOpts, opts)
 
     return pipeline(opts).handler((event, context) => {
       return opts.handler({

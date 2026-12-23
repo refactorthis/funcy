@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { api, res } from 'package/src/integrations/api'
+import { api, res } from '@api'
 import * as events from '../../mocks/api-proxy-events'
 import { ctx } from '../../mocks/lambda-context'
 import { logger } from '../../mocks/logger.mock'
@@ -26,7 +26,7 @@ describe('pipeline', () => {
   it('should enable full input/output logging if debug mode', async () => {
     const log = logger()
     const disabled = api({
-      monitoring: { logger: () => log, logLevel: 'info' },
+      monitoring: { logger: log, logLevel: 'info' },
       handler: () => res.ok(),
     })
 
@@ -34,7 +34,7 @@ describe('pipeline', () => {
     expect(log.debug).not.toHaveBeenCalled()
 
     const enabled = api({
-      monitoring: { logger: () => log, logLevel: 'debug' },
+      monitoring: { logger: log, logLevel: 'debug' },
       handler: () => res.ok(),
     })
 
@@ -49,7 +49,7 @@ describe('pipeline', () => {
     })
 
     const r1 = await disabled({ ...events.payloadV2 }, ctx())
-    expect(JSON.parse(r1.body!).metrics).toBeUndefined()
+    expect(JSON.parse(r1.body as unknown as string).metrics).toBeUndefined()
 
     const enabled = api({
       monitoring: { cloudWatchMetrics: { namespace: 'my-namespace' } },
@@ -59,7 +59,7 @@ describe('pipeline', () => {
     })
 
     const r2 = await enabled({ ...events.payloadV2 }, ctx())
-    expect(JSON.parse(r2.body!).metrics).toBeDefined()
+    expect(JSON.parse(r2.body as unknown as string).metrics).toBeDefined()
   })
 
   it('should add extra middleware to the pipeline if specified', async () => {

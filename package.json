@@ -3,9 +3,15 @@
   "version": "0.0.3",
   "description": "**funcy** provides a simple, strongly typed, and comprehensive toolkit for AWS lambda.",
   "type": "module",
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
   "files": [
     "dist",
     "readme.md",
@@ -18,34 +24,35 @@
   },
   "scripts": {
     "preinstall": "npx -y only-allow pnpm",
-    "build": "tsup ./package/index.ts --format cjs,esm --dts",
+    "build": "tsup ./package/index.ts --format esm --dts",
     "test": "vitest run --coverage",
     "test:watch": "vitest --ui",
     "lint": "eslint --cache ./package && prettier --check .",
+    "typecheck": "tsc --noEmit",
     "format": "prettier --write --cache .",
-    "ci": "pnpm run lint && pnpm run test && pnpm run build",
+    "ci": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build",
     "prepare": "husky",
     "commitlint": "commitlint --edit"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.4.0",
     "@commitlint/config-conventional": "^19.2.2",
+    "@eslint/js": "^9.39.5",
     "@tsconfig/node20": "^20.1.4",
     "@types/aws-lambda": "^8.10.143",
-    "@types/lodash.merge": "^4.6.9",
-    "@types/node": "^20.16.1",
-    "@vitest/coverage-istanbul": "^1.6.0",
-    "@vitest/ui": "^1.6.0",
-    "eslint": "^8.57.0",
-    "eslint-config-prettier": "^9.1.0",
+    "@types/node": "^24.10.1",
+    "@vitest/coverage-istanbul": "^3.2.4",
+    "@vitest/ui": "^3.2.4",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
     "husky": "^9.1.5",
     "prettier": "^3.3.3",
     "semantic-release": "^24.1.0",
     "tsup": "^8.2.4",
-    "typescript": "^5.5.4",
-    "typescript-eslint": "^7.18.0",
-    "vite-tsconfig-paths": "^4.3.2",
-    "vitest": "^1.6.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^3.2.4",
     "yup": "^1.4.0",
     "zod": "^3.23.8"
   },
@@ -67,11 +74,10 @@
     "@middy/http-urlencode-path-parser": "^5.4.6",
     "@middy/input-output-logger": "^5.4.6",
     "@middy/util": "^5.4.6",
-    "@middy/warmup": "^5.4.6",
-    "lodash.merge": "^4.6.2"
+    "@middy/warmup": "^5.4.6"
   },
   "engines": {
-    "node": ">=14"
+    "node": ">=20"
   },
   "keywords": [
     "aws",
