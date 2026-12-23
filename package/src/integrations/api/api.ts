@@ -1,11 +1,6 @@
-import type {
-  APIGatewayProxyEventPathParameters,
-  APIGatewayProxyEventQueryStringParameters,
-  APIGatewayEventDefaultAuthorizerContext,
-  APIGatewayProxyEventV2,
-} from 'aws-lambda'
+import type { APIGatewayProxyEventV2 } from 'aws-lambda'
 import pipeline from './middleware/api.pipeline'
-import { FuncyApiOptions } from './types'
+import { ApiTypes, FuncyApiOptions } from './types'
 import { deepMerge } from '@core/merge'
 import { baseOptions } from '@core/defaults'
 
@@ -36,7 +31,7 @@ const defaults: Omit<FuncyApiOptions, 'handler'> = {
  * Builds an api handler with specified types and options
  *
  * @example
- * const api = createApi<MyCustomAuthorizer>({
+ * const api = createApi<{ authorizer: MyCustomAuthorizer }>({
  *   http: {
  *     cors: {
  *       allow: ["*"]
@@ -44,50 +39,52 @@ const defaults: Omit<FuncyApiOptions, 'handler'> = {
  *   }
  * })
  *
- * export const handler = api(async ({ request } => {})
+ * export const handler = api({ parser: { request: MyRequest }, handler: async ({ request }) => {} })
  *
- * @param TAuthorizer The struct of the authorizer
- * @param TEvent The struct of the event
- * @param TResponse The struct of the response
+ * @param TApiTypes named api-level type arguments, e.g. `{ authorizer: X }`. The
+ *        `authorizer` and `event` types are intersected into every handler.
  * @param opts default options for all handlers
  * @returns The api handler wrapper function
  */
-export const createApi = <
-  TAuthorizer = APIGatewayEventDefaultAuthorizerContext,
-  TEvent = APIGatewayProxyEventV2,
->(
-  apiOpts?: Omit<FuncyApiOptions<any, any, any, any, TAuthorizer, TEvent>, 'handler'>,
+export const createApi = <TApiTypes extends ApiTypes = ApiTypes>(
+  apiOpts?: Omit<FuncyApiOptions<TApiTypes>, 'handler'>,
 ) => {
   apiOpts = deepMerge({}, defaults, apiOpts)
 
   /**
    * funcy api handler
+   *
+   * @example
+   * ```typescript
+   * export const handler = api({
+   *   parser: { request: MyRequest, response: MyResponse },
+   *   handler: async ({ request }) => res.ok(await Customers.create(request)),
+   * })
+   * ```
+   *
+   * @param THandlerTypes named type arguments — usually inferred from the parser schemas;
+   *        only needed as an explicit escape hatch, e.g. `api<{ request: X }>({...})`.
    * @param opts funcy options
    * @returns wrapped handler
    */
-  const handler = <
-    TResponse = any,
-    TRequest = any,
-    TPath = APIGatewayProxyEventPathParameters,
-    TQuery = APIGatewayProxyEventQueryStringParameters,
-  >(
-    opts: FuncyApiOptions<TResponse, TRequest, TPath, TQuery, TAuthorizer, TEvent>,
+  const handler = <THandlerTypes extends ApiTypes>(
+    opts: FuncyApiOptions<THandlerTypes & Pick<TApiTypes, 'authorizer' | 'event'>>,
   ) => {
-    opts = deepMerge({}, apiOpts, opts)
+    type TTypes = THandlerTypes & Pick<TApiTypes, 'authorizer' | 'event'>
+    const userHandler = opts.handler
+    const merged: FuncyApiOptions<TTypes> = deepMerge({}, apiOpts, opts)
 
-    return pipeline<TResponse, TRequest, TPath, TQuery, TAuthorizer>(opts).handler(
-      (ev, context) => {
-        const event = ev as APIGatewayProxyEventV2
-        return opts.handler({
-          request: event.body as TRequest,
-          query: event.queryStringParameters as TQuery,
-          path: event.pathParameters as TPath,
-          event: event as TEvent,
-          authorizer: (event.requestContext as any)?.authorizer as TAuthorizer,
-          context,
-        })
-      },
-    )
+    return pipeline<TTypes>(merged).handler((ev, context) => {
+      const event = ev as APIGatewayProxyEventV2
+      return userHandler({
+        request: event.body as TTypes['request'],
+        query: event.queryStringParameters as TTypes['query'],
+        path: event.pathParameters as TTypes['path'],
+        event: event as TTypes['event'],
+        authorizer: (event.requestContext as any)?.authorizer as TTypes['authorizer'],
+        context,
+      })
+    })
   }
 
   handler.defaultOptions = apiOpts

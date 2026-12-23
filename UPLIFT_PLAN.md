@@ -59,23 +59,33 @@ Goal: current ecosystem, smaller install, correct packaging.
       vitest 3 + coverage-istanbul 3, vite-tsconfig-paths 5, @types/node 24.
 - [x] CI green: lint + strict typecheck + 30 tests + build + Node smoke test.
 
-## Phase 2 — Type-level correctness: the actual product (~2 days)
+## Phase 2 — Type-level correctness: the actual product (~2 days) — ✅ DONE
 
 Goal: inference is airtight and _proven_, with an escape hatch.
 
-- [ ] Add type tests (`expectTypeOf` from vitest) covering:
-  - `request` / `path` / `query` / `response` inferred from zod schemas,
-  - same for yup schemas,
-  - `authorizer` from `createApi<T>()`,
-  - handler return checked against the `response` schema type (compile-time mismatch =
-    error, not runtime 500),
-  - explicit generic escape hatch still works.
-- [ ] Re-order handler generics so the inference-dominant ones lead (currently
-      `TResponse` first, which is awkward for explicit annotation). Decide:
-      single options-object generic `api<{ request: X; response: Y }>` vs positional —
-      prefer the object form for 1.0 if it simplifies.
-- [ ] Document the inference rules in the README ("how funcy knows your types").
-- [ ] CI gate: type tests run on every push; a regression to `any` fails the build.
+- [x] **Generics redesigned to the options-object form** (`api<{ request: X; authorizer: Y }>`) —
+      but NOT via the naive indexed-access design: testing proved TypeScript cannot
+      reverse-infer indexed-access targets (`TTypes['request']` silently degrades to `any`,
+      and overload arity-routing also fails). The working design: a **homomorphic mapped
+      type** over `keyof TTypes` (`ApiParserSchemas`), which TypeScript reverse-infers
+      correctly for one or many keys, plus an intersection with api-level
+      `Pick<TApiTypes, 'authorizer' | 'event'>` so api-level types merge into every handler.
+      Documented in `types.ts` so nobody "simplifies" it back into the broken form.
+- [x] **Type tests** (`package/test/types/inference.test.ts`, run by `pnpm typecheck` via
+      `tsc --noEmit` + `expectTypeOf`) covering: zod v3 and v4 request inference, yup
+      request inference, path/query inference, response-body compile-time checking
+      (`@ts-expect-error` proves mismatches fail), authorizer intersection, explicit escape
+      hatch, `ApiTypes` export.
+- [x] **Unknown-by-default**: un-schematized inputs are `unknown`, not `any` (consistent,
+      type-safe; documented in README "How funcy knows your types").
+- [x] **zod v4 support verified**: zod 4 is now the primary devDependency; `zod3` npm alias
+      keeps v3 inference asserted in the type tests. Duck types split into
+      `Zod3SchemaLike` / `Zod4SchemaLike` / `YupSchemaLike` (zod 4 moved `_input` to
+      `_zod.input`). Validator normalizes error details across all three
+      (`error.errors` vs `error.issues`, yup strings) and prepends the source
+      (`body`/`path`/`querystring`/`response`) to issue paths itself, since zod 4 no longer
+      propagates a `path` option.
+- [x] CI green: lint + strict typecheck (incl. type tests) + 40 runtime tests + build.
 
 ## Phase 3 — Error & observability surface (~1–2 days)
 
