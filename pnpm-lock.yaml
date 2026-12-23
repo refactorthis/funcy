@@ -9,59 +9,59 @@ importers:
   .:
     dependencies:
       '@middy/cloudwatch-metrics':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/core':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/error-logger':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/http-content-encoding':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/http-content-negotiation':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/http-cors':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/http-error-handler':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/http-event-normalizer':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/http-header-normalizer':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/http-json-body-parser':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/http-multipart-body-parser':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/http-response-serializer':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/http-security-headers':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/http-urlencode-body-parser':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/http-urlencode-path-parser':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/input-output-logger':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/util':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
       '@middy/warmup':
-        specifier: ^5.4.6
-        version: 5.4.6
+        specifier: ^7.9.2
+        version: 7.9.2
     devDependencies:
       '@commitlint/cli':
         specifier: ^19.4.0
@@ -661,10 +661,6 @@ packages:
     resolution: {integrity: sha512-tpyc+7i6bPG9mvaBbtKUeghfyZSDgWquIDfMgqYtTbmZ9Y9VzEm2je9EYcQ0aoz5o7NvGS+rcDec93yO08MHYA==}
     engines: {node: '>=v18'}
 
-  '@datastream/core@0.0.36':
-    resolution: {integrity: sha512-qec5ckpnhrLL04sFkN4lOZVyYCLSUYjxmODEaEmO7qNzDwXF9laX6brgD2bd2+vXostv63yQ29yhsBNZQU6QsQ==}
-    engines: {node: '>=18'}
-
   '@datastructures-js/heap@4.3.3':
     resolution: {integrity: sha512-UcUu/DLh/aM4W3C8zZfwxxm6/6FIZUlm3mcAXuNOCa6Aj4iizNvNXQyb8DjZQH2jKSQbMRyNlngP6TPimuGjpQ==}
 
@@ -1146,8 +1142,8 @@ packages:
     resolution: {integrity: sha512-vBZP4NlzfOlerQTnba4aqZoMhE/a9HY7HRqoOPaETQcSQuWEIyZMHGfVu6w9wGtGK5fED5qRs2DteVCjOH60sA==}
     engines: {node: '>=14'}
 
-  '@fastify/busboy@3.0.0':
-    resolution: {integrity: sha512-83rnH2nCvclWaPQQKvkJ2pdOjG4TZyEVuFDnlOF6KP08lDaaceVyw/W63mDuafQT+MKHCvXIPpE5uYWeM0rT4w==}
+  '@fastify/busboy@3.2.2':
+    resolution: {integrity: sha512-yXSS27qPExaXeuLvMRMXOLtpipzfQYNjG3FkunDWKGfMYjKuhFXko9CVzqxm8jcF+lmtS9Fd89QNdh9XDjnbNg==}
 
   '@graphql-tools/executor@0.0.18':
     resolution: {integrity: sha512-xZC0C+/npXoSHBB5bsJdwxDLgtl1Gu4fL9J2TPQmXoZC3L2N506KJoppf9LgWdHU/xK04luJrhP6WjhfkIN0pQ==}
@@ -1246,77 +1242,82 @@ packages:
     resolution: {integrity: sha512-9I2Zn6+NJLfaGoz9jN3lpwDgAYvfGeNYdbAIjJOqzs4Tpc+VU3Jqq4IofSUBKajiDS8k9fZIg18/z13mpk1bsA==}
     engines: {node: '>=8'}
 
-  '@middy/cloudwatch-metrics@5.4.6':
-    resolution: {integrity: sha512-JwdBHlgruuMybQo+vy4jjAFB2wzYVJh2i86y9sUoL8vP17DIutptPk5JaDk39D61Ce4Co8/ZEyG/7e8mTRwrZw==}
-    engines: {node: '>=14'}
+  '@middy/cloudwatch-metrics@7.9.2':
+    resolution: {integrity: sha512-X4J/i2XwHXxo3vZ8mnVDY7hZPuWliD5djBx00aWnGsVe3JrvIH62vqwbU8wV7DatprY6KnfiWsUnl4XJ43779A==}
+    engines: {node: '>=22'}
 
-  '@middy/core@5.4.6':
-    resolution: {integrity: sha512-N/SAyXh01nV+UBnmYzbDmJbElVRvd82kf6ImRwoFZTxyv3CSSDizUuooCfzyrVXLsX1mex6EzW3RaPTmBGU3VA==}
-    engines: {node: '>=18'}
+  '@middy/core@7.9.2':
+    resolution: {integrity: sha512-3VJ8m6KjGyMMHjgbmAxHai8f97VOU71XTyjFI+lnLqC0Dng+5zxXfuagFXUQTHRL2xj16p+mKmWtbTnxkwF5zw==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      '@aws/durable-execution-sdk-js': ^2.0.0
+    peerDependenciesMeta:
+      '@aws/durable-execution-sdk-js':
+        optional: true
 
-  '@middy/error-logger@5.4.6':
-    resolution: {integrity: sha512-tPV41uuuLRWxT9vg3FPfKQbDdfQUvd8vN1V9NoGROT45KyNkqSBVIoAcJsZfQu9xgDeOuqTi0sYEu56N7wY7tQ==}
-    engines: {node: '>=18'}
+  '@middy/error-logger@7.9.2':
+    resolution: {integrity: sha512-9XXGZiXnfT2OgvZ3uNuPO6X1dyBoORabxedoJVY4TJwf4/pnZU+RNgOvpc3kiVJ/UT1Brq+z9Q4jDV5ovK7VlA==}
+    engines: {node: '>=22'}
 
-  '@middy/http-content-encoding@5.4.6':
-    resolution: {integrity: sha512-xsAKUz/8p6u5XYmVx2tB+DV4XdUpoU/RtyRo9n2VJ9QUfP1aQ0l8XR31ugh6N+ClaV0iUwJd+L7Cm92flYPbSw==}
-    engines: {node: '>=18'}
+  '@middy/http-content-encoding@7.9.2':
+    resolution: {integrity: sha512-FYj/MmC5SZ1Zy1hvtZf4EOPof4QI8/tEYBmRjSj82SRGA5QnPWgjdoFV6+QiV+pJxmjEf61EXnfenifcGvsw6w==}
+    engines: {node: '>=22'}
 
-  '@middy/http-content-negotiation@5.4.6':
-    resolution: {integrity: sha512-bCvJj/rpAZXs9bQtJKEbBJzGrtOezJ94JEzT57PFK1K70zSfMAEG8BrpisyDcpeKehMJG+6zYMSr9X4jcxfdlg==}
-    engines: {node: '>=18'}
+  '@middy/http-content-negotiation@7.9.2':
+    resolution: {integrity: sha512-2TiSrEjbZ8BvKDfALliMO+JsbW63BELdfcOxPzgwTNXdfMKx0gGZ4Ro5mPb2JrJhzM/D6uwkJj4ZqIjaD7OKjg==}
+    engines: {node: '>=22'}
 
-  '@middy/http-cors@5.4.6':
-    resolution: {integrity: sha512-no0eEcHalf+fTjSAtBE7VyVmoc5DyP8zoGzbvQW4LRkTrUDkQqrOFG+wKARhGayD6YeYII3JkXIYhGM4AIXLSw==}
-    engines: {node: '>=18'}
+  '@middy/http-cors@7.9.2':
+    resolution: {integrity: sha512-5LynG6ilae8X5tDdPBpZV3P6qzhAwaJK71JDjFwsN346vG+JHw3ZQEG36O9idz/K3S642e2evT0xcig/ro9ebw==}
+    engines: {node: '>=22'}
 
-  '@middy/http-error-handler@5.4.6':
-    resolution: {integrity: sha512-6gwDpgExmVReCwb5BPZpxp2UWmnOGfu6Qxc6WLv1qegEqcfGIBywlh3HzcjXVmDyeN4d7WaHY5snaXjlgFvjyg==}
-    engines: {node: '>=18'}
+  '@middy/http-error-handler@7.9.2':
+    resolution: {integrity: sha512-f3BFDG34COt6bqt0CTW0T2ZEORjCObNhpbJWU3sTRZ8DQwGynz/kBep6xO2yswLu3+8nbqqKSEdxUKCjsj874g==}
+    engines: {node: '>=22'}
 
-  '@middy/http-event-normalizer@5.4.6':
-    resolution: {integrity: sha512-c2YfgUjmNo01I7P0bIZ20bwIuyqyayQ3Ry+2drlQytX6IrEdTReO8A33GmtL2w4k1hh3HoO9U2B/RAjCZAPODA==}
-    engines: {node: '>=18'}
+  '@middy/http-event-normalizer@7.9.2':
+    resolution: {integrity: sha512-71zQTZ0pwtt++kDOQ11ZZpTOaHC4X0g9iVprXO5xS0pH7EqhwwMtbjuO0nEivLez96Yp9YwjZznafvZGhZEnQw==}
+    engines: {node: '>=22'}
 
-  '@middy/http-header-normalizer@5.4.6':
-    resolution: {integrity: sha512-0kkdTMe/ikfqkMWAwaQczxYSrlzEN0OojlXeGdE2TLzXjLHKake8dtePlae8vRfYfbxnzjDGRTMl3ksKaAMEqQ==}
-    engines: {node: '>=18'}
+  '@middy/http-header-normalizer@7.9.2':
+    resolution: {integrity: sha512-er/x7UGiDPO4tYiyZx2Hi4Qh99SQbj5/aa1m15OKhOZFiaOlrnfbyzMiPNAeSIgBZ2clJVrxL74RTL4BSAjqLA==}
+    engines: {node: '>=22'}
 
-  '@middy/http-json-body-parser@5.4.6':
-    resolution: {integrity: sha512-ODncBI4lV85IcNv65dauPPuOQ0kzF8TCxxPURreCzgIuExFAvR1Jepd+W+WPavcgiw6hITFNEFSVxZxyAO8VGg==}
-    engines: {node: '>=18'}
+  '@middy/http-json-body-parser@7.9.2':
+    resolution: {integrity: sha512-pS+irP7AUNOs3EXaFleknlzINAfLeseHn9U19rQ7qy0gVR0xtYqgzqBWlqEELVkUSlbokCu9dOyS1vxXiIn0BQ==}
+    engines: {node: '>=22'}
 
-  '@middy/http-multipart-body-parser@5.4.6':
-    resolution: {integrity: sha512-pu//fGN0Xv76AmMZX9v04yVPrSPnR6oGzt24AvgXWEyHEQa1tGDuYxtP0JNH2Y2RvMS9kSkadKJN6fK4yZIM6g==}
-    engines: {node: '>=18'}
+  '@middy/http-multipart-body-parser@7.9.2':
+    resolution: {integrity: sha512-+dmhkDf27NyNcMIhinGM26gIoOvmVxb7HNFkIHydjfiw51ZmNLKsXXgOnR+HidTS1yRcxB/fbPjHjRXaNahs8g==}
+    engines: {node: '>=22'}
 
-  '@middy/http-response-serializer@5.4.6':
-    resolution: {integrity: sha512-pA49MP6YjdE0sLuxLY9ygzvsb77UsyfGTTzMXJPQABjtTLW7ApJA7DS7kNZwMDiVnrxcZV8RI23YSvZHWCOuHQ==}
-    engines: {node: '>=18'}
+  '@middy/http-response-serializer@7.9.2':
+    resolution: {integrity: sha512-lFDX5BwFxJkiGkIW3gNL3VV2EcioHSAfOChkz3ePFHauzYOwPePlgW4n3UFXcyDCGAM1Vt6ib/7Zk1Qae9FC8Q==}
+    engines: {node: '>=22'}
 
-  '@middy/http-security-headers@5.4.6':
-    resolution: {integrity: sha512-59zZ/03d+v3TI4xNhCxzd7c4J8gXwrPQzIdY0wDtQr1gvrjAxUep8JYekuZM9ySe60O9a096FvehPNb1k/G7+w==}
-    engines: {node: '>=18'}
+  '@middy/http-security-headers@7.9.2':
+    resolution: {integrity: sha512-mWDDl+I3h0OnXLrLbKb/DVpkjFjDN8qUL7J/IAftlUWtLjBtR80u+ouj9nEaeOdGcrVJw+Wj4DvLn3atXdeDVg==}
+    engines: {node: '>=22'}
 
-  '@middy/http-urlencode-body-parser@5.4.6':
-    resolution: {integrity: sha512-27Mo6d1N3GxIUjxgMlC+VX7UlwunJHfYWy890c74GHE3xNCF/CZatpxN918AwzAhTvBL2tvNzz6IX5F3l5iQrw==}
-    engines: {node: '>=18'}
+  '@middy/http-urlencode-body-parser@7.9.2':
+    resolution: {integrity: sha512-DRsdpxSlmZpPlhG/CN/+mTSFFAR0SQOPL8q3fk2lsQCTURw6vfnNI9ykc96zcxjjsxw7dKY5JZvNz5ghSVjPeQ==}
+    engines: {node: '>=22'}
 
-  '@middy/http-urlencode-path-parser@5.4.6':
-    resolution: {integrity: sha512-D/iYHgciI3oJ0xp5oh8GHsWeaoWHibu5sujr4x/IvqtWMZJvUfq5pNj9z8FOUr9J1VYx08FlRNSLuyysRXrDhA==}
-    engines: {node: '>=18'}
+  '@middy/http-urlencode-path-parser@7.9.2':
+    resolution: {integrity: sha512-IjCAjCUZL36MleMbAV9I2ot6yMJ+bjNcxWNQjm98+hdrwpoMbT7VXZtQ8X/rO2/MoDfgDRKh1y+UqfAeQGY0Sw==}
+    engines: {node: '>=22'}
 
-  '@middy/input-output-logger@5.4.6':
-    resolution: {integrity: sha512-aS6JFoTsfkWAaBqoYa3uqsywhsJPSz0fCN7uIo7ooFCHiGPug0BQasjLof1LGYwmPV+9mh/7DTey0aXWWO+wNg==}
-    engines: {node: '>=18'}
+  '@middy/input-output-logger@7.9.2':
+    resolution: {integrity: sha512-FPvviPkbFr4CsQyRS0IwWgt97cBo0k15CTr25BmDSnm4Csu+SI2Z+nUkwLpvzVpWLuLER8c/VKDuf15FhrHkUg==}
+    engines: {node: '>=22'}
 
-  '@middy/util@5.4.6':
-    resolution: {integrity: sha512-heQbrBbTidBofc5g3+SECdyyHMvm0OedLnsYy4SvsR3Ebxc3noeJQmbFxx7ipK7Ag9uEuUdgECiTL+EJAQ1U1w==}
-    engines: {node: '>=18'}
+  '@middy/util@7.9.2':
+    resolution: {integrity: sha512-H2NDN08V2LKk04mnEOH0PMuSTckKpbYXamL2BsGP/QigQx0uXKaVISVK9/DLLEp3VxJofBTTBXK1QT0lypm8gg==}
+    engines: {node: '>=22'}
 
-  '@middy/warmup@5.4.6':
-    resolution: {integrity: sha512-oLqa9PHqpUuKmLEwVcnN85JVrdgUu7vo+dwMLFbLWegBX3mUi4tscLj91BLOG6VbAtJCf+qDVXcXZ4eL6U49pw==}
-    engines: {node: '>=18'}
+  '@middy/warmup@7.9.2':
+    resolution: {integrity: sha512-GVQYRs/ZL1vFzkmRyIFIN8hdvSAqV3cmsVl8kbs2r7F4yTgdv7jjBzx2dLMQkRZKaeDtCxsYVAzLo1iTm0eo2A==}
+    engines: {node: '>=22'}
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -2102,10 +2103,6 @@ packages:
     resolution: {integrity: sha512-E+iruNOY8VV9s4JEbe1aNEm6MiszPRr/UfcHMz0TQh1BXSxHK+ASV1R6W4HpjBhSeS+54PIsAMCBmwD06LLsqQ==}
     hasBin: true
 
-  abort-controller@3.0.0:
-    resolution: {integrity: sha512-h8lQ8tacZYnR3vNQTgibj+tODHI5/+l06Au2Pcriv/Gmet0eaj4TwWH41sO9wnHDiQsEj19q0drzdWdeAHtweg==}
-    engines: {node: '>=6.5'}
-
   accepts@1.3.8:
     resolution: {integrity: sha512-PYAthTa2m2VKxuvSD3DPC/Gy+U+sOA1LAuT8mkmRuvw+NACSaeXEQ+NHcVF7rONl6qcaxV3Uuemwawk+7+SJLw==}
     engines: {node: '>= 0.6'}
@@ -2301,8 +2298,8 @@ packages:
   aws-crt@1.21.3:
     resolution: {integrity: sha512-oaiP5zoPkXwbM9T3nwSgq6CBZWx0501iefLPg12FODniIgqGMyzbMXHYC+fxbCoP5SOQVmCwtAfbNuIG5bFENg==}
 
-  aws-embedded-metrics@4.1.1:
-    resolution: {integrity: sha512-AvdFPLyib3YaFtlzMxkPfFwOtwZ6tbGENKFmG0x1MUm0l8M8BKyNJ5qQeP4ma/FNj8+/cvk9yG5lsLw/pjFjnQ==}
+  aws-embedded-metrics@4.2.1:
+    resolution: {integrity: sha512-uzydBXlGQVTB2sZ9ACCQZM3y0u4wdvxxRKFL9LP6RdfI2GcOrCcAsz65UKQvX9iagxFhah322VvvatgP8E7MIg==}
     engines: {node: '>=10.0.0'}
 
   aws-iot-device-sdk@2.2.15:
@@ -2503,9 +2500,6 @@ packages:
     resolution: {integrity: sha512-JQHZ2QMW6l3aH/j6xCqQThY/9OH4D/9ls34cgkUBiEeocRTU04tHfKPBsUK1PqZCUQM7GiA0IIXJSuXHI64Kbg==}
     engines: {node: '>=0.8'}
 
-  cloneable-readable@3.0.0:
-    resolution: {integrity: sha512-Lkfd9IRx1nfiBr7UHNxJSl/x7DOeUfYmxzCkxYJC2tyc/9vKgV75msgLGurGQsak/NvJDHMWcshzEXRlxfvhqg==}
-
   code-excerpt@4.0.0:
     resolution: {integrity: sha512-xxodCmBen3iy2i0WtAK8FlFNrRzjUqjRsMfho58xT/wvZU1YTM3fCnRjcy1gJPMepaRlgm/0e6w8SpWHpn3/cA==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
@@ -2576,6 +2570,10 @@ packages:
   content-type@1.0.5:
     resolution: {integrity: sha512-nTjqfcBFEipKdXCv4YDQWCfmcLZKm81ldF0pAopTvyrFGVbcR6P/VAAd5G7N+0tTr8QqiU0tFadD6FK4NtJwOA==}
     engines: {node: '>= 0.6'}
+
+  content-type@2.1.0:
+    resolution: {integrity: sha512-mj7UPXE0jaqaOsukNZRUEfEi2AcL7C/vwmwcHV0O97eO1E1pxBZuyjlZrx5seTaNBg1U6+o35wpa35Qfcc+7ag==}
+    engines: {node: '>=18'}
 
   conventional-changelog-angular@7.0.0:
     resolution: {integrity: sha512-ROjNchA9LgfNMTTFSIWPzebCwOGFdgkEq45EnvvrmSLvCtAw0HSmrCs7/ty+wAeYUZyNay0YMUNYFTRL72PkBQ==}
@@ -2933,17 +2931,9 @@ packages:
     resolution: {integrity: sha512-aIL5Fx7mawVa300al2BnEE4iNvo1qETxLrPI/o05L7z6go7fCw1J6EQmbK4FmJ2AS7kgVF/KEZWufBfdClMcPg==}
     engines: {node: '>= 0.6'}
 
-  event-target-shim@5.0.1:
-    resolution: {integrity: sha512-i/2XbnSz/uxRCU6+NdVJgKWDTM427+MqYbkQzD321DuCQJUqOuJKIA0IM2+W2xtYHdKOmZ4dR6fExsd4SXL+WQ==}
-    engines: {node: '>=6'}
-
   events@1.1.1:
     resolution: {integrity: sha512-kEcvvCBByWXGnZy6JUlgAp2gBIUjfCAV6P6TgT1/aaQKcmuAEC4OZTV1I4EWQLz2gxZw76atuVyvHhTxvi0Flw==}
     engines: {node: '>=0.4.x'}
-
-  events@3.3.0:
-    resolution: {integrity: sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q==}
-    engines: {node: '>=0.8.x'}
 
   execa@5.1.1:
     resolution: {integrity: sha512-8uSpZZocAZRBAPIEINJj3Lo9HyGitllczc27Eh5YYojjMFMn8yHMDMaUHE2Jqfq05D/wucwI4JGURyXt1vchyg==}
@@ -3948,6 +3938,10 @@ packages:
     resolution: {integrity: sha512-+EUsqGPLsM+j/zdChZjsnX51g4XrHFOIXwfnCVPGlQk/k5giakcKsuxCObBRu6DSm9opw/O6slWbJdghQM4bBg==}
     engines: {node: '>= 0.6'}
 
+  negotiator@1.1.0:
+    resolution: {integrity: sha512-NMPBRMJgiQHjbd8phG3Vebdx4kZ1H121rbl5IkMqeOsahptB9BKo/d7oJ3zTXqTgagn2bWlNSXkh0QUGM31RYg==}
+    engines: {node: '>=18'}
+
   neo-async@2.6.2:
     resolution: {integrity: sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==}
 
@@ -4379,10 +4373,6 @@ packages:
     resolution: {integrity: sha512-MvjoMCJwEarSbUYk5O+nmoSzSutSsTwF85zcHPQ9OrlFoZOYIjaqBAJIqIXjptyD5vThxGq52Xu/MaJzRkIk4Q==}
     engines: {node: '>=0.6'}
 
-  qs@6.13.0:
-    resolution: {integrity: sha512-+38qI9SOr8tfZ4QmJNplMUxqjbe7LKvvZgWdExBOmd+egZTtjLB67Gu0HRX3u/XOq7UU2Nx6nsjvS16Z9uwfpg==}
-    engines: {node: '>=0.6'}
-
   querystring@0.2.0:
     resolution: {integrity: sha512-X/xY82scca2tau62i9mDyU9K+I+djTMUsvwf7xnUX5GLvVzgJybOJf4Y6o9Zx3oJK/LSXg5tTZBjwzqVPaPO2g==}
     engines: {node: '>=0.4.x'}
@@ -4434,10 +4424,6 @@ packages:
   readable-stream@3.6.2:
     resolution: {integrity: sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==}
     engines: {node: '>= 6'}
-
-  readable-stream@4.5.2:
-    resolution: {integrity: sha512-yjavECdqeZ3GLXNgRXgeQEdz9fvDDkNKyHnbHRFtOr7/LcfgBcmct7t/ET+HaCTqfh06OzoAxrkN/IfjJBVe+g==}
-    engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
   readdir-glob@1.1.3:
     resolution: {integrity: sha512-v05I2k7xN8zXvPD9N+z/uhXPaj0sUFCe2rcWZIpBsqxfP7xXFQ0tipAd/wjj1YxWyWtUS5IDJpOG82JKt2EAVA==}
@@ -6660,10 +6646,6 @@ snapshots:
       '@types/conventional-commits-parser': 5.0.0
       chalk: 5.3.0
 
-  '@datastream/core@0.0.36':
-    dependencies:
-      cloneable-readable: 3.0.0
-
   '@datastructures-js/heap@4.3.3': {}
 
   '@envelop/core@3.0.6':
@@ -6945,7 +6927,7 @@ snapshots:
 
   '@fastify/busboy@2.1.1': {}
 
-  '@fastify/busboy@3.0.0': {}
+  '@fastify/busboy@3.2.2': {}
 
   '@graphql-tools/executor@0.0.18(graphql@16.9.0)':
     dependencies:
@@ -7064,64 +7046,78 @@ snapshots:
 
   '@lukeed/ms@2.0.2': {}
 
-  '@middy/cloudwatch-metrics@5.4.6':
+  '@middy/cloudwatch-metrics@7.9.2':
     dependencies:
-      aws-embedded-metrics: 4.1.1
+      '@middy/util': 7.9.2
+      aws-embedded-metrics: 4.2.1
 
-  '@middy/core@5.4.6':
+  '@middy/core@7.9.2':
     dependencies:
-      '@datastream/core': 0.0.36
+      '@middy/util': 7.9.2
 
-  '@middy/error-logger@5.4.6': {}
-
-  '@middy/http-content-encoding@5.4.6':
+  '@middy/error-logger@7.9.2':
     dependencies:
-      '@middy/util': 5.4.6
+      '@middy/util': 7.9.2
 
-  '@middy/http-content-negotiation@5.4.6':
+  '@middy/http-content-encoding@7.9.2':
     dependencies:
-      '@middy/util': 5.4.6
-      negotiator: 0.6.3
+      '@middy/util': 7.9.2
 
-  '@middy/http-cors@5.4.6':
+  '@middy/http-content-negotiation@7.9.2':
     dependencies:
-      '@middy/util': 5.4.6
+      '@middy/util': 7.9.2
+      negotiator: 1.1.0
 
-  '@middy/http-error-handler@5.4.6':
+  '@middy/http-cors@7.9.2':
     dependencies:
-      '@middy/util': 5.4.6
+      '@middy/util': 7.9.2
 
-  '@middy/http-event-normalizer@5.4.6': {}
-
-  '@middy/http-header-normalizer@5.4.6': {}
-
-  '@middy/http-json-body-parser@5.4.6':
+  '@middy/http-error-handler@7.9.2':
     dependencies:
-      '@middy/util': 5.4.6
+      '@middy/util': 7.9.2
 
-  '@middy/http-multipart-body-parser@5.4.6':
+  '@middy/http-event-normalizer@7.9.2':
     dependencies:
-      '@fastify/busboy': 3.0.0
+      '@middy/util': 7.9.2
 
-  '@middy/http-response-serializer@5.4.6':
+  '@middy/http-header-normalizer@7.9.2':
     dependencies:
-      '@middy/util': 5.4.6
+      '@middy/util': 7.9.2
 
-  '@middy/http-security-headers@5.4.6':
+  '@middy/http-json-body-parser@7.9.2':
     dependencies:
-      '@middy/util': 5.4.6
+      '@middy/util': 7.9.2
 
-  '@middy/http-urlencode-body-parser@5.4.6':
+  '@middy/http-multipart-body-parser@7.9.2':
     dependencies:
-      qs: 6.13.0
+      '@fastify/busboy': 3.2.2
+      '@middy/util': 7.9.2
 
-  '@middy/http-urlencode-path-parser@5.4.6': {}
+  '@middy/http-response-serializer@7.9.2':
+    dependencies:
+      '@middy/util': 7.9.2
 
-  '@middy/input-output-logger@5.4.6': {}
+  '@middy/http-security-headers@7.9.2':
+    dependencies:
+      '@middy/util': 7.9.2
 
-  '@middy/util@5.4.6': {}
+  '@middy/http-urlencode-body-parser@7.9.2':
+    dependencies:
+      '@middy/util': 7.9.2
 
-  '@middy/warmup@5.4.6': {}
+  '@middy/http-urlencode-path-parser@7.9.2':
+    dependencies:
+      '@middy/util': 7.9.2
+
+  '@middy/input-output-logger@7.9.2':
+    dependencies:
+      '@middy/util': 7.9.2
+
+  '@middy/util@7.9.2': {}
+
+  '@middy/warmup@7.9.2':
+    dependencies:
+      '@middy/util': 7.9.2
 
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
@@ -8199,10 +8195,6 @@ snapshots:
       jsonparse: 1.3.1
       through: 2.3.8
 
-  abort-controller@3.0.0:
-    dependencies:
-      event-target-shim: 5.0.1
-
   accepts@1.3.8:
     dependencies:
       mime-types: 2.1.35
@@ -8388,7 +8380,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  aws-embedded-metrics@4.1.1:
+  aws-embedded-metrics@4.2.1:
     dependencies:
       '@datastructures-js/heap': 4.3.3
 
@@ -8649,10 +8641,6 @@ snapshots:
 
   clone@1.0.4: {}
 
-  cloneable-readable@3.0.0:
-    dependencies:
-      readable-stream: 4.5.2
-
   code-excerpt@4.0.0:
     dependencies:
       convert-to-spaces: 2.0.1
@@ -8732,6 +8720,8 @@ snapshots:
       safe-buffer: 5.2.1
 
   content-type@1.0.5: {}
+
+  content-type@2.1.0: {}
 
   conventional-changelog-angular@7.0.0:
     dependencies:
@@ -9118,11 +9108,7 @@ snapshots:
 
   etag@1.8.1: {}
 
-  event-target-shim@5.0.1: {}
-
   events@1.1.1: {}
-
-  events@3.3.0: {}
 
   execa@5.1.1:
     dependencies:
@@ -10149,6 +10135,10 @@ snapshots:
 
   negotiator@0.6.3: {}
 
+  negotiator@1.1.0:
+    dependencies:
+      content-type: 2.1.0
+
   neo-async@2.6.2: {}
 
   nerf-dart@1.0.0: {}
@@ -10458,10 +10448,6 @@ snapshots:
     dependencies:
       side-channel: 1.0.6
 
-  qs@6.13.0:
-    dependencies:
-      side-channel: 1.0.6
-
   querystring@0.2.0: {}
 
   queue-microtask@1.2.3: {}
@@ -10527,14 +10513,6 @@ snapshots:
       inherits: 2.0.4
       string_decoder: 1.3.0
       util-deprecate: 1.0.2
-
-  readable-stream@4.5.2:
-    dependencies:
-      abort-controller: 3.0.0
-      buffer: 6.0.3
-      events: 3.3.0
-      process: 0.11.10
-      string_decoder: 1.3.0
 
   readdir-glob@1.1.3:
     dependencies:

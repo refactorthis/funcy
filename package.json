@@ -57,27 +57,27 @@
     "zod": "^3.23.8"
   },
   "dependencies": {
-    "@middy/cloudwatch-metrics": "^5.4.6",
-    "@middy/core": "^5.4.6",
-    "@middy/error-logger": "^5.4.6",
-    "@middy/http-content-encoding": "^5.4.6",
-    "@middy/http-content-negotiation": "^5.4.6",
-    "@middy/http-cors": "^5.4.6",
-    "@middy/http-error-handler": "^5.4.6",
-    "@middy/http-event-normalizer": "^5.4.6",
-    "@middy/http-header-normalizer": "^5.4.6",
-    "@middy/http-json-body-parser": "^5.4.6",
-    "@middy/http-multipart-body-parser": "^5.4.6",
-    "@middy/http-response-serializer": "^5.4.6",
-    "@middy/http-security-headers": "^5.4.6",
-    "@middy/http-urlencode-body-parser": "^5.4.6",
-    "@middy/http-urlencode-path-parser": "^5.4.6",
-    "@middy/input-output-logger": "^5.4.6",
-    "@middy/util": "^5.4.6",
-    "@middy/warmup": "^5.4.6"
+    "@middy/cloudwatch-metrics": "^7.9.2",
+    "@middy/core": "^7.9.2",
+    "@middy/error-logger": "^7.9.2",
+    "@middy/http-content-encoding": "^7.9.2",
+    "@middy/http-content-negotiation": "^7.9.2",
+    "@middy/http-cors": "^7.9.2",
+    "@middy/http-error-handler": "^7.9.2",
+    "@middy/http-event-normalizer": "^7.9.2",
+    "@middy/http-header-normalizer": "^7.9.2",
+    "@middy/http-json-body-parser": "^7.9.2",
+    "@middy/http-multipart-body-parser": "^7.9.2",
+    "@middy/http-response-serializer": "^7.9.2",
+    "@middy/http-security-headers": "^7.9.2",
+    "@middy/http-urlencode-body-parser": "^7.9.2",
+    "@middy/http-urlencode-path-parser": "^7.9.2",
+    "@middy/input-output-logger": "^7.9.2",
+    "@middy/util": "^7.9.2",
+    "@middy/warmup": "^7.9.2"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "keywords": [
     "aws",

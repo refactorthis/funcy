@@ -38,7 +38,16 @@ Goal: current ecosystem, smaller install, correct packaging.
       so the previous CJS build (`dist/index.cjs`) never actually worked at runtime. Now:
       proper `exports` map, `sideEffects: false`, `engines: >=20`, single ESM build
       (`tsup --format esm --dts`). Verified with Node import smoke test; zero lodash in bundle.
-- [x] middy upgrade **deferred to its own PR** (next step, per decision #4) — still on 5.4.
+- [x] **middy upgrade — committed as its own commit on the uplift branch (per decision #4,
+      single-branch workflow).** Target moved 5 → **7.9.2** (not 6): the plan's "v6" was stale —
+      v7 is latest stable, Node 20 is EOL (April 2026), and v7's only relevant breaking changes
+      were `http-security-headers` semantics (`poweredBy` is now a boolean "strip the header"
+      flag; no custom server string) and `streamifyResponse` (unused). Fallout fixed:
+      pipeline test rewritten for v7 semantics + fresh event objects per invocation (middy
+      normalizers mutate the event in place — pre-existing gotcha), `engines` now `>=22`,
+      CI matrix 22/24. Also replaced the four hand-copied middy option interfaces in
+      `api/types.ts` with real package types (`Options` from each middleware) so drift like
+      this can't recur.
 - [x] zod 4 + yup inference verification **deferred to Phase 2** (type tests land there).
 - [x] Replace `package/src/...` absolute-style imports with `@core`/`@api`/`@func` aliases
       across src and tests (added `@func` alias).
