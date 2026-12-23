@@ -1,4 +1,4 @@
-import { FuncyOptions } from 'package/src/core'
+import { FuncyOptions } from '@core'
 import { Context } from 'aws-lambda'
 
 export type FuncHandler<TEvent, TResult, TContext extends Context> = ({

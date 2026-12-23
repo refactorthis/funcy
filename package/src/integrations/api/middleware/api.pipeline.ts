@@ -21,7 +21,7 @@ import httpUrlencodePathParametersParserMiddleware from '@middy/http-urlencode-p
 export default <TResponse, TRequest, TPath, TQuery, TAuthorizer>(
   opts: FuncyApiOptions<TResponse, TRequest, TPath, TQuery, TAuthorizer>,
 ): MiddyfiedHandler<any, ApiResultV2<TResponse>, Error, Context> => {
-  const logger = opts.monitoring?.logger?.() ?? console
+  const logger = opts.monitoring?.logger ?? console
 
   return createPipeline((pipe) => {
     pipe

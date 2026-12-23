@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { api } from 'package/src/integrations/api'
+import { api } from '@api'
 import * as events from '../../mocks/api-proxy-events'
 import { ctx } from '../../mocks/lambda-context'
 import { APIGatewayProxyEventV2 } from 'aws-lambda'

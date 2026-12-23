@@ -7,15 +7,16 @@
     "allowSyntheticDefaultImports": true,
     "declaration": true,
     "strictNullChecks": true,
-    "strictFunctionTypes": false,
     "outDir": "./dist",
     "paths": {
       "@core": ["./package/src/core"],
       "@core/*": ["./package/src/core/*"],
       "@api": ["./package/src/integrations/api"],
-      "@api/*": ["./package/src/integrations/api/*"]
+      "@api/*": ["./package/src/integrations/api/*"],
+      "@func": ["./package/src/integrations/func"],
+      "@func/*": ["./package/src/integrations/func/*"]
     }
   },
-  "include": ["./**/*.ts"],
-  "exclude": ["node_modules", "dist", "coverage"]
+  "include": ["package/**/*.ts", "vitest.config.ts"],
+  "exclude": ["node_modules", "dist", "coverage", "examples"]
 }

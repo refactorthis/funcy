@@ -4,7 +4,7 @@ import inputOutputLoggerMiddleware from '@middy/input-output-logger'
 import warmupMiddleware from '@middy/warmup'
 import cloudWatchMetricsMiddleware from '@middy/cloudwatch-metrics'
 import { FuncyOptions } from '../types'
-import { profiler } from 'package/src/core'
+import { profiler } from '@core'
 
 export type PipelinePlugin<TOptions extends FuncyOptions> = (
   pipe: middy.MiddyfiedHandler,
@@ -15,7 +15,7 @@ export const createPipeline = <TOptions extends FuncyOptions>(
   pipeline: PipelinePlugin<TOptions>,
   opts: TOptions,
 ) => {
-  const logger = opts?.monitoring?.logger?.() ?? console
+  const logger = opts?.monitoring?.logger ?? console
 
   const pipe = middy({
     ...(opts?.monitoring?.enableProfiling ? profiler({ logger }) : {}),

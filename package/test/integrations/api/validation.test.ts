@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { createApi, res } from 'package/src/integrations/api'
+import { createApi, res } from '@api'
 import * as events from '../../mocks/api-proxy-events'
 import { ctx } from '../../mocks/lambda-context'
 import z from 'zod'
@@ -30,7 +30,7 @@ describe('validation::request', () => {
 
     const response = await fn(event, ctx())
     expect(response.statusCode).toBe(400)
-    expect(JSON.parse(response.body!)).toMatchObject({
+    expect(JSON.parse(response.body as unknown as string)).toMatchObject({
       message: 'Invalid Request',
       details: [{ path: ['body', 'name'], message: 'Required' }],
     })
@@ -70,7 +70,7 @@ describe('validation::path', () => {
 
     const response = await fn(event, ctx())
     expect(response.statusCode).toBe(400)
-    expect(JSON.parse(response.body!)).toMatchObject({
+    expect(JSON.parse(response.body as unknown as string)).toMatchObject({
       message: 'Invalid Request',
       details: [{ path: ['path', 'id'], message: 'Required' }],
     })
@@ -117,7 +117,7 @@ describe('validation::querystring', () => {
 
     const response = await fn(event, ctx())
     expect(response.statusCode).toBe(400)
-    expect(JSON.parse(response.body!)).toMatchObject({
+    expect(JSON.parse(response.body as unknown as string)).toMatchObject({
       message: 'Invalid Request',
       details: [{ path: ['querystring', 'endDate'], message: 'Invalid date' }],
     })
@@ -176,7 +176,7 @@ describe('validation::response', () => {
 
     const response = await fn(event, ctx())
     expect(response.statusCode).toBe(500)
-    expect(JSON.parse(response.body!)).toMatchObject({
+    expect(JSON.parse(response.body as unknown as string)).toMatchObject({
       message: 'Response object failed validation',
       details: expect.any(Array),
     })
@@ -200,7 +200,7 @@ describe('validation::response', () => {
 
     const fn = api({
       monitoring: {
-        logger: () => console,
+        logger: console,
       },
       parser: {
         response: z.object({
