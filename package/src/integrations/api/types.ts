@@ -3,8 +3,8 @@ import { Options as SecurityOptions } from '@middy/http-security-headers'
 import { Options as EncodingOptions } from '@middy/http-content-encoding'
 import { Options as RequestContentOptions } from '@middy/http-content-negotiation'
 import { Options as ResponseContentOptions } from '@middy/http-response-serializer'
+import type { APIGatewayProxyStructuredResultV2 } from 'aws-lambda'
 import { Context, FuncyOptions } from '@core'
-import { APIGatewayProxyStructuredResultV2 } from 'aws-lambda'
 // WORKAROUND: Found a strange behaviour where linking via alias will break implicit typing..
 import { Schema } from '../../core/parsers'
 
@@ -14,31 +14,66 @@ export type ApiResultV2<TBody> = Omit<APIGatewayProxyStructuredResultV2, 'body'>
   body?: TBody | undefined
 }
 
-export type ApiHandlerFunc<TResponse, TRequest, TPath, TQuery, TAuthorizer, TEvent> = ({
+/**
+ * Named type arguments for api handlers.
+ *
+ * funcy's primary inference comes from the `parser` schemas, so you usually don't need
+ * type arguments at all. When you want to pin types explicitly, use the options-object
+ * form and name only what you care about:
+ *
+ * ```typescript
+ * export const handler = api<{ request: MyRequest; authorizer: MyAuthorizer }>(opts)
+ * ```
+ *
+ * Anything not covered by a schema or a type argument is `unknown` — add a parser schema
+ * to type it. Api-level `authorizer`/`event` types (set via `createApi<TTypes>()`) are
+ * intersected into every handler automatically.
+ */
+export interface ApiTypes {
+  response?: unknown
+  request?: unknown
+  path?: unknown
+  query?: unknown
+  authorizer?: unknown
+  event?: unknown
+}
+
+/**
+ * The keys of `ApiTypes` that accept a parser schema.
+ */
+export type ParserKeys = 'request' | 'response' | 'path' | 'query'
+
+/**
+ * Parser schemas, as a homomorphic mapped type over `keyof TTypes`.
+ *
+ * The homomorphic form is required: it is what allows TypeScript to reverse-infer
+ * `TTypes` (and therefore the handler's parameter types) from the schemas you provide.
+ * Do not replace this with a plain interface of indexed accesses — plain indexed
+ * access targets do not participate in inference.
+ */
+export type ApiParserSchemas<TTypes extends ApiTypes> = {
+  [K in keyof TTypes & ParserKeys]?: Schema<TTypes[K]>
+}
+
+export type ApiHandlerFunc<TTypes extends ApiTypes> = ({
   request,
   query,
   path,
   event,
 }: {
-  request: TRequest
-  query: TQuery
-  path: TPath
-  event: TEvent
-  authorizer: TAuthorizer
+  request: TTypes['request']
+  query: TTypes['query']
+  path: TTypes['path']
+  event: TTypes['event']
+  authorizer: TTypes['authorizer']
   context: Context
-}) => Promise<ApiResultV2<TResponse>> | ApiResultV2<TResponse>
+}) => Promise<ApiResultV2<TTypes['response']>> | ApiResultV2<TTypes['response']>
 
 /**
  * Configuration options for funcy api handlers
  */
-export interface FuncyApiOptions<
-  TResponse = any,
-  TRequest = any,
-  TPath = any,
-  TQuery = any,
-  TAuthorizer = any,
-  TEvent = any,
-> extends FuncyOptions<TEvent, ApiResultV2<TResponse>> {
+export interface FuncyApiOptions<TTypes extends ApiTypes = ApiTypes>
+  extends FuncyOptions<TTypes['event'], ApiResultV2<TTypes['response']>> {
   /**
    * The strongly-typed lambda function handler. This is where your code belongs.
    *
@@ -58,7 +93,7 @@ export interface FuncyApiOptions<
    * }
    * ```
    */
-  handler: ApiHandlerFunc<TResponse, TRequest, TPath, TQuery, TAuthorizer, TEvent>
+  handler: ApiHandlerFunc<TTypes>
 
   /**
    * API Parser configuration
@@ -79,7 +114,7 @@ export interface FuncyApiOptions<
    * }
    * ```
    */
-  parser?: ApiParser<TResponse, TRequest, TPath, TQuery>
+  parser?: ApiParserSchemas<TTypes> & ApiParserValidate
 
   /**
    * HTTP options
@@ -130,46 +165,24 @@ export interface FuncyApiOptions<
 }
 
 /**
- * Api parsing options
+ * Response validation setting
+ *
+ *  - 'never' - do not perform response validation
+ *  - 'warn' - log warning and proceed
+ *  - 'error' - raise 500 error
+ *
+ * @default 'error'
  */
-export interface ApiParser<TResponse, TRequest, TPath, TQuery> {
-  /**
-   * Request body parser
-   */
-  request?: Schema<TRequest>
-
-  /**
-   * Response parser.
-   *
-   * If you would like to skip runtime validation of this schema, set the validateResponses property to false.
-   *
-   * @example
-   * ```typescript
-   * parser: {
-   *   response: z.object({})
-   * }
-   * ```
-   */
-  response?: Schema<TResponse>
-
-  /**
-   * URI path parser
-   */
-  path?: Schema<TPath>
-
-  /**
-   * URI querystring parser
-   */
-  query?: Schema<TQuery>
-
-  /**
-   * Response validation setting
-   *
-   *  - 'never' - do not perform response validation
-   *  - 'warn' - log warning and proceed
-   *  - 'error' - raise 500 error
-   *
-   * @default 'error'
-   */
+export interface ApiParserValidate {
   validateResponses?: 'never' | 'warn' | 'error'
+}
+
+/**
+ * The parser shape consumed by the validator middleware (plain, non-inferring form).
+ */
+export interface ApiParser<TTypes extends ApiTypes> extends ApiParserValidate {
+  request?: Schema<TTypes['request']>
+  response?: Schema<TTypes['response']>
+  path?: Schema<TTypes['path']>
+  query?: Schema<TTypes['query']>
 }

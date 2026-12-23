@@ -27,7 +27,7 @@ it("should fail if doesn't pass validation", async () => {
 
   const response = await fn(event, ctx())
   expect(response.statusCode).toBe(400)
-  expect(JSON.parse(response.body!)).toMatchObject({
+  expect(JSON.parse(response.body as unknown as string)).toMatchObject({
     message: 'Invalid Request',
     details: ['name is a required field'],
   })

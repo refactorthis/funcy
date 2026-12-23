@@ -1,4 +1,4 @@
-import { ApiResultV2, FuncyApiOptions } from '../types'
+import { ApiResultV2, ApiTypes, FuncyApiOptions } from '../types'
 import validator from './validator.mware'
 import { createPipeline } from '@core/middleware/pipeline'
 import { MiddyfiedHandler } from '@middy/core'
@@ -18,9 +18,9 @@ import httpResponseSerializerMiddleware from '@middy/http-response-serializer'
 import httpSecurityHeadersMiddleware from '@middy/http-security-headers'
 import httpUrlencodePathParametersParserMiddleware from '@middy/http-urlencode-path-parser'
 
-export default <TResponse, TRequest, TPath, TQuery, TAuthorizer>(
-  opts: FuncyApiOptions<TResponse, TRequest, TPath, TQuery, TAuthorizer>,
-): MiddyfiedHandler<any, ApiResultV2<TResponse>, Error, Context> => {
+export default <TTypes extends ApiTypes>(
+  opts: FuncyApiOptions<TTypes>,
+): MiddyfiedHandler<any, ApiResultV2<TTypes['response']>, Error, Context> => {
   const logger = opts.monitoring?.logger ?? console
 
   return createPipeline((pipe) => {

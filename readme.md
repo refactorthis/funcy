@@ -165,6 +165,32 @@ export const handler = api({
 
 All handlers using this api will return the appropriate CORS headers, as specified.
 
+### How funcy knows your types
+
+funcy infers every type from your `parser` schemas — there is no code generation and no
+decorators. The rules:
+
+- **Schemas are the source of truth.** `parser.request`, `parser.response`, `parser.path`
+  and `parser.query` each infer the corresponding handler parameter from the schema
+  (zod v3, zod v4 and yup are supported via duck-typing — no peer dependency).
+- **Everything else is `unknown`.** Inputs you haven't described with a schema stay
+  `unknown`, so you can't accidentally use unvalidated data.
+- **Response bodies are checked at compile time.** The handler's return body must match
+  the `parser.response` schema type, or your code doesn't compile — invalid responses are
+  caught in your editor, not in production.
+- **Api-level types intersect in.** Types set on `createApi<{ authorizer: MyClaims }>()`
+  are merged into every handler of that api.
+- **Explicit escape hatch.** When you don't want a schema, name only what you need:
+
+```typescript
+export const handler = api<{ request: MyRequest; authorizer: MyAuthorizer }>({
+  handler: async ({ request, authorizer }) => {
+    // request: MyRequest, authorizer: MyAuthorizer
+    return res.ok()
+  },
+})
+```
+
 ### Examples
 
 Let's create CRUD handlers for the "Customer" domain, with request validation.

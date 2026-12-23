@@ -32,7 +32,9 @@ describe('validation::request', () => {
     expect(response.statusCode).toBe(400)
     expect(JSON.parse(response.body as unknown as string)).toMatchObject({
       message: 'Invalid Request',
-      details: [{ path: ['body', 'name'], message: 'Required' }],
+      details: [
+        { path: ['body', 'name'], message: 'Invalid input: expected string, received undefined' },
+      ],
     })
   })
 
@@ -72,7 +74,9 @@ describe('validation::path', () => {
     expect(response.statusCode).toBe(400)
     expect(JSON.parse(response.body as unknown as string)).toMatchObject({
       message: 'Invalid Request',
-      details: [{ path: ['path', 'id'], message: 'Required' }],
+      details: [
+        { path: ['path', 'id'], message: 'Invalid input: expected string, received undefined' },
+      ],
     })
   })
 
@@ -119,7 +123,12 @@ describe('validation::querystring', () => {
     expect(response.statusCode).toBe(400)
     expect(JSON.parse(response.body as unknown as string)).toMatchObject({
       message: 'Invalid Request',
-      details: [{ path: ['querystring', 'endDate'], message: 'Invalid date' }],
+      details: [
+        {
+          path: ['querystring', 'endDate'],
+          message: 'Invalid input: expected date, received Date',
+        },
+      ],
     })
   })
 
@@ -161,7 +170,7 @@ describe('validation::response', () => {
             title: 'todo',
             due: new Date(),
           }
-        : {}
+        : ({} as any) // deliberately invalid: exercised at runtime by the 500 test
       return res.ok(response)
     },
   })
@@ -208,6 +217,7 @@ describe('validation::response', () => {
           title: z.string(),
           due: z.date(),
         }),
+        request: z.object({ id: z.number() }),
         validateResponses: 'warn',
       },
       handler: ({ request }) => {
@@ -243,6 +253,7 @@ describe('validation::response', () => {
           title: z.string(),
           due: z.date(),
         }),
+        request: z.object({ id: z.number() }),
         validateResponses: 'never',
       },
       handler: ({ request }) => {
