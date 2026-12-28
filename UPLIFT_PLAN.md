@@ -111,22 +111,27 @@ Goal: errors and logs that feel designed, not defaulted.
 - [x] New tests: `errors.test.ts` (json shape, problem format, detail hiding, onError
       hook); validation tests updated for the secure default; 48 runtime tests green.
 
-## Phase 4 — Docs, examples, proof (~2 days)
+## Phase 4 — Docs, examples, proof (~2 days) — IN PROGRESS
 
 Goal: the "small and simple" claim becomes evidence.
 
-- [ ] **Benchmark for real**: cold-start init time + bundle size + p99 handler overhead,
-      comparing (a) raw handler, (b) raw middy with same middleware, (c) funcy, (d) Hono on
-      Lambda. Publish the harness in `bench/` so anyone can rerun it. Fill the README
-      "Performance" section with these numbers.
-- [ ] README uplift:
-  - "Why funcy?" section: tiny, no framework, typed handlers, makes middy ergonomic —
-    address the honest "why not Hono?" question directly.
-  - Fix typos, remove stubs, tighten prose.
-- [ ] Update examples: SST v3 example, one plain Function URL example, one zod-to-OpenAPI
-      example (code-first OpenAPI from your parser schemas is a free win — the schemas
-      already exist).
-- [ ] Keep docs in a single README (part of the small-library identity). No docs site yet.
+- [x] **Benchmark harness in `bench/`** (Node 26, esbuild bundles, same zod-validated POST
+      task for every contender): bundle size raw+gzip, init time (fresh-process import —
+      cold-start proxy), warm invoke p50/p99 (n=200). Contenders: raw handler, raw middy
+      (identical middleware set), funcy, hono (aws-lambda adapter + zod-validator),
+      express + serverless-express, and next.js (standalone deployable size only —
+      different execution model). Honest limitations documented in `bench/README.md`:
+      these are local proxies, not real Lambda cold starts.
+- [x] **Results are in the README Performance section** (real numbers, methodology link).
+      Headline: funcy 122.4 KB gzip / 21.3 ms init / 0.06 ms p99 vs raw handler
+      91.5 KB / 12.3 ms; hono 101.8 KB; express 378.4 KB; next.js ~57.9 MB deployable.
+- [x] Honest finding recorded: funcy statically imports every optional middleware
+      (~10% bundle over raw middy) — trimming the default import set is a tracked
+      improvement.
+- [ ] README uplift: "Why funcy?" section confronting the Hono question directly;
+      tighten prose; update outdated examples section.
+- [ ] Update examples: SST v3, plain Function URL example, zod-to-OpenAPI example.
+- [ ] Examples are excluded from root typecheck (pre-existing breakage) — fix them.
 
 ## Phase 5 — Release 1.0 (~0.5 day)
 

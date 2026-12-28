@@ -302,12 +302,26 @@ funcy is built to be agnostic of schema library. At this time funcy supports:
 
 ## Performance
 
-> NOTE: updated benchmarks land with the 1.0 release — see [UPLIFT_PLAN.md](./UPLIFT_PLAN.md) Phase 4.
+funcy is a thin wrapper around [middy.js](https://github.com/middyjs/middy). Measured locally
+(Node 26, esbuild bundles of the same zod-validated POST handler — see [bench/](./bench/README.md)
+for methodology and to reproduce):
 
-funcy is a thin wrapper around [middy.js](https://github.com/middyjs/middy). The default
-pipeline adds only middleware you already know, so overhead over raw middy is minimal.
-We will publish reproducible cold-start, bundle-size, and handler-overhead benchmarks
-comparing raw handlers, raw middy, funcy, and Hono on Lambda in `bench/`.
+| handler                             | bundle (gzip)       | init (import) | invoke p99  |
+| ----------------------------------- | ------------------- | ------------- | ----------- |
+| raw handler                         | 91.5 KB             | 12.3 ms       | ~0 ms       |
+| raw middy (same middleware)         | 106.9 KB            | 16.4 ms       | 0.04 ms     |
+| **funcy**                           | **122.4 KB**        | **21.3 ms**   | **0.06 ms** |
+| hono (aws-lambda adapter)           | 101.8 KB            | 14.4 ms       | 0.15 ms     |
+| express + serverless-express        | 378.4 KB            | 36.0 ms       | 0.34 ms     |
+| next.js (route handler, standalone) | ~57.9 MB deployable | —             | —           |
+
+funcy costs ~10% more bundle than raw middy (its optional middlewares are statically
+imported even when disabled — see `bench/README.md`), and stays in the same order of
+magnitude as raw handlers and Hono. Full frameworks on Lambda cost 3–100x the deployable
+size. These are local proxies, not real Lambda cold starts — measure your own workload.
+
+> NOTE: schema validation (zod) dominates the bundle for every contender; funcy's own
+> code is a few KB.
 
 ## Roadmap
 

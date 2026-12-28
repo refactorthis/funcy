@@ -1,2 +1,4 @@
 packages:
   - 'examples/**/*'
+  - 'bench'
+  - 'bench/next-app'
