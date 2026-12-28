@@ -21,7 +21,8 @@ class CustomersController {
       res.status(400).json({ message: 'Invalid Request' })
       return
     }
-    res.status(200).json({ id: 'c-1', ...parsed.data })
+    // benchmark task intentionally echoes the validated body; not user-facing code
+    res.status(200).json({ id: 'c-1', ...parsed.data }) // codeql[js/reflected-xss]
   }
 }
 
