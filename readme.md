@@ -127,6 +127,7 @@ You can create your own api handlers using api-level defaults. For instance, let
 ```typescript
 // my-api.ts
 import { createApi } from '@refactorthis/funcy'
+import { defaultHttpPipeline } from '@refactorthis/funcy/http-pipeline'
 
 // my authorizer struct
 interface AuthorizerType {
@@ -136,7 +137,7 @@ interface AuthorizerType {
 // Create this once for your API and share it
 // We will set the authorizer to use, and allow a cross-origin domain
 export const api = createApi<AuthorizerType>({
-  http: { cors: { origin: 'web.mydomain.com' } },
+  middleware: defaultHttpPipeline({ cors: { origin: 'web.mydomain.com' } }),
 })
 ```
 
@@ -306,21 +307,23 @@ funcy is a thin wrapper around [middy.js](https://github.com/middyjs/middy). Mea
 (Node 26, esbuild bundles of the same zod-validated POST handler — see [bench/](./bench/README.md)
 for methodology and to reproduce):
 
-| handler                      | bundle (gzip) | init (import) | first invoke | warm p99    |
-| ---------------------------- | ------------- | ------------- | ------------ | ----------- |
-| raw handler                  | 91.5 KB       | 13.2 ms       | 0.6 ms       | ~0 ms       |
-| raw middy (same middleware)  | 106.9 KB      | 19.0 ms       | 1.5 ms       | 0.04 ms     |
-| **funcy**                    | **122.4 KB**  | **21.5 ms**   | **1.3 ms**   | **0.03 ms** |
-| hono (aws-lambda adapter)    | 101.8 KB      | 13.3 ms       | 15.4 ms      | 0.08 ms     |
-| fastify + serverless-http    | 286.7 KB      | 47.0 ms       | 6.1 ms       | 0.11 ms     |
-| express + serverless-express | 378.4 KB      | 36.6 ms       | 6.0 ms       | 0.14 ms     |
-| nestjs + serverless-express  | 533.2 KB      | 75.7 ms       | 11.0 ms      | 0.31 ms     |
+| handler                                      | bundle (gzip) | init (import) | first invoke | warm p99    |
+| -------------------------------------------- | ------------- | ------------- | ------------ | ----------- |
+| raw handler                                  | 91.5 KB       | 12.6 ms       | 0.6 ms       | ~0 ms       |
+| raw middy (same middleware as funcy default) | 95.4 KB       | 14.9 ms       | 1.1 ms       | 0.02 ms     |
+| **funcy (default, lean)**                    | **98.5 KB**   | **15.8 ms**   | **1.0 ms**   | **0.03 ms** |
+| funcy + `defaultHttpPipeline`                | 122.7 KB      | 21.7 ms       | 1.3 ms       | 0.03 ms     |
+| hono (aws-lambda adapter)                    | 101.8 KB      | 13.4 ms       | 14.7 ms      | 0.06 ms     |
+| fastify + serverless-http                    | 286.7 KB      | 46.7 ms       | 6.4 ms       | 0.16 ms     |
+| express + serverless-express                 | 378.4 KB      | 36.6 ms       | 6.3 ms       | 0.15 ms     |
+| nestjs + serverless-express                  | 533.2 KB      | 82.7 ms       | 10.5 ms      | 0.30 ms     |
 
-funcy costs ~10% more bundle than raw middy (its optional middlewares are statically
-imported even when disabled — see `bench/README.md`), and stays in the same weight class
-as raw handlers and Hono. Full frameworks on Lambda cost 3–6x the deployable size, 2–4x
-the init time, and bring heavier per-invocation overhead. These are local proxies, not
-real Lambda cold starts — measure your own workload.
+The funcy default (JSON APIs) costs ~3% over a raw middy app with the identical middleware
+set, and is smaller than Hono. The batteries-included pipeline (CORS, security headers,
+form data, compression, metrics) is opt-in via `defaultHttpPipeline`, and costs what those
+middlewares actually weigh. Full frameworks on Lambda cost 3–6x the deployable size,
+2–4x the init time, and bring heavier per-invocation overhead. These are local proxies,
+not real Lambda cold starts — measure your own workload.
 
 > NOTE: schema validation (zod) dominates the bundle for every contender; funcy's own
 > code is a few KB.

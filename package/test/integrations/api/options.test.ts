@@ -18,14 +18,10 @@ describe('options', () => {
       monitoring: {
         logLevel: 'debug',
       },
-      http: {
-        cors: {
-          origin: 'myorigin.com',
-        },
-      },
+      middleware: [],
     })
     expect(api.defaultOptions?.monitoring?.logLevel).toBe('debug')
-    expect(api.defaultOptions?.http?.cors?.origin).toBe('myorigin.com')
+    expect(api.defaultOptions?.middleware).toStrictEqual([])
   })
 
   it('should merge & override api level options with handler options if specified', () => {
@@ -35,20 +31,12 @@ describe('options', () => {
         logger: log,
         logLevel: 'error',
       },
-      http: {
-        cors: {
-          origin: 'myorigin.com',
-          origins: ['test.com'],
-        },
-      },
+      middleware: [{ before: () => {} }],
     })
 
+    const handlerMiddleware = [{ after: () => {} }]
     api({
-      http: {
-        cors: {
-          origins: ['one.com', 'two.com'],
-        },
-      },
+      middleware: handlerMiddleware,
       handler: () => {
         return {
           statusCode: 200,
@@ -61,7 +49,32 @@ describe('options', () => {
 
     expect(opts?.monitoring?.logLevel).toBe('error')
     expect(opts?.monitoring?.logger).toBe(log)
-    expect(opts?.http?.cors?.origin).toBe('myorigin.com')
-    expect(opts?.http?.cors?.origins).toStrictEqual(['one.com', 'two.com'])
+    // NOTE: middleware arrays replace (not merge) — see core/merge.ts
+    expect(opts?.middleware).toBe(handlerMiddleware)
+  })
+
+  it('should throw a migration error for removed http middleware options', () => {
+    expect(() =>
+      createApi({
+        // @ts-expect-error http cors moved to defaultHttpPipeline
+        http: { cors: { origin: 'myorigin.com' } },
+      }),
+    ).toThrow(/defaultHttpPipeline/)
+
+    expect(() =>
+      createApi({
+        // @ts-expect-error function.middleware moved to top-level middleware
+        function: { middleware: [] },
+      }),
+    ).toThrow(/middleware/)
+  })
+
+  it('should throw a migration error for monitoring.cloudWatchMetrics', () => {
+    expect(() =>
+      createApi({
+        // @ts-expect-error cloudWatchMetrics moved to defaultHttpPipeline
+        monitoring: { cloudWatchMetrics: { namespace: 'ns' } },
+      }),
+    ).toThrow(/cloudWatchMetrics/)
   })
 })

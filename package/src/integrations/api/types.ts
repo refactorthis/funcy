@@ -1,8 +1,3 @@
-import { Options as CorsOptions } from '@middy/http-cors'
-import { Options as SecurityOptions } from '@middy/http-security-headers'
-import { Options as EncodingOptions } from '@middy/http-content-encoding'
-import { Options as RequestContentOptions } from '@middy/http-content-negotiation'
-import { Options as ResponseContentOptions } from '@middy/http-response-serializer'
 import type { APIGatewayProxyStructuredResultV2 } from 'aws-lambda'
 import { Context, FuncyOptions } from '@core'
 // WORKAROUND: Found a strange behaviour where linking via alias will break implicit typing..
@@ -118,6 +113,10 @@ export interface FuncyApiOptions<TTypes extends ApiTypes = ApiTypes>
 
   /**
    * HTTP options
+   *
+   * Only the error response format lives here — everything else (CORS, security
+   * headers, form data, compression) is configured via `defaultHttpPipeline`
+   * from `@refactorthis/funcy/http-pipeline`, so unused middlewares are not bundled.
    */
   http?: {
     /**
@@ -130,48 +129,6 @@ export interface FuncyApiOptions<TTypes extends ApiTypes = ApiTypes>
      * set `monitoring.logLevel: 'debug'` to include validation details.
      */
     errors?: 'json' | 'problem'
-
-    /**
-     * CORS options
-     *
-     * WARN: ensure you override 'origin', as middy defaults to '*'
-     *
-     * See https://middy.js.org/docs/middlewares/http-cors
-     */
-    cors?: CorsOptions
-
-    /**
-     * Security Headers
-     *
-     * See https://middy.js.org/docs/middlewares/http-security-headers
-     */
-    security?: SecurityOptions
-
-    /**
-     * Encoding options
-     *
-     * See https://middy.js.org/docs/middlewares/http-content-encoding
-     */
-    encoding?: EncodingOptions
-
-    /**
-     * Content options
-     */
-    content?: {
-      /**
-       * Content header options for the request
-       *
-       * See https://middy.js.org/docs/middlewares/http-content-negotiation
-       */
-      request?: RequestContentOptions
-
-      /**
-       * Content response serializers for the response
-       *
-       * See https://middy.js.org/docs/middlewares/http-response-serializer
-       */
-      response?: ResponseContentOptions
-    }
   }
 }
 

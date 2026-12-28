@@ -130,6 +130,18 @@ Goal: the "small and simple" claim becomes evidence.
 - [x] Honest finding recorded: funcy statically imports every optional middleware
       (~10% bundle over raw middy) — trimming the default import set is a tracked
       improvement.
+- [x] **Bundle discipline: lean core + opt-in `defaultHttpPipeline`** (spun off from the
+      bench findings, decided with Brent): heavy optional middlewares (CORS, security
+      headers, multipart/urlencoded bodies, content negotiation, cloudwatch metrics —
+      ~15 KB gzip when off) no longer ship in the default bundle. The core pipeline keeps
+      only what the readme examples need (~3 KB gzip of middlewares). Options taxonomy
+      flattened: `function.middleware` moved to top-level `middleware`; `http` reduced to
+      `http.errors` (RFC 9457 format — it is core behavior, not middleware);
+      `monitoring.cloudWatchMetrics` moved to the factory. Migration errors point at
+      `defaultHttpPipeline`. New subpath export `@refactorthis/funcy/http-pipeline`
+      (1.4 KB, zero middleware bundled). Result (see bench): lean funcy 98.5 KB gzip /
+      15.8 ms init vs raw middy 95.4 KB / 14.9 ms — **~3% overhead**, now smaller than
+      hono; factory users pay only what they use (122.7 KB).
 - [ ] README uplift: "Why funcy?" section confronting the Hono question directly;
       tighten prose; update outdated examples section.
 - [ ] Update examples: SST v3, plain Function URL example, zod-to-OpenAPI example.

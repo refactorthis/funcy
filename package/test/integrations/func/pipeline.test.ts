@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { func } from '@func'
+import cloudWatchMetricsMiddleware from '@middy/cloudwatch-metrics'
 import * as events from '../../mocks/api-proxy-events'
 import { ctx } from '../../mocks/lambda-context'
 import { logger } from '../../mocks/logger.mock'
@@ -34,7 +35,7 @@ describe('func pipeline', () => {
     expect(JSON.parse(r1.body as unknown as string).metrics).toBeUndefined()
 
     const enabled = func({
-      monitoring: { cloudWatchMetrics: { namespace: 'my-namespace' } },
+      middleware: [cloudWatchMetricsMiddleware({ namespace: 'my-namespace' })],
       handler: ({ context }) => ({ metrics: !!(context as any).metrics }),
     })
 
@@ -45,7 +46,7 @@ describe('func pipeline', () => {
   it('should add extra middleware to the pipeline if specified', async () => {
     const middleware = { before: vi.fn() }
     const fn = func({
-      function: { middleware: [middleware] },
+      middleware: [middleware],
       handler: () => {},
     })
 

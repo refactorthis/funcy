@@ -9,6 +9,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./http-pipeline": {
+      "types": "./dist/http-pipeline.d.ts",
+      "import": "./dist/http-pipeline.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": false,
@@ -24,7 +28,7 @@
   },
   "scripts": {
     "preinstall": "npx -y only-allow pnpm",
-    "build": "tsup ./package/index.ts --format esm --dts",
+    "build": "tsup ./package/index.ts ./package/http-pipeline.ts --format esm --dts",
     "test": "vitest run --coverage",
     "test:watch": "vitest --ui",
     "lint": "eslint --cache ./package && prettier --check .",

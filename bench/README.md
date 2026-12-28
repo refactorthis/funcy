@@ -30,8 +30,9 @@ du -sk bench/next-app/.next/standalone
 ## Contenders
 
 - **raw** — plain handler, hand-written parse/validate, zod only
-- **middy** — raw middy with exactly the middleware set funcy's default pipeline enables
-- **funcy** — `api({ parser: { request: ZodSchema }, handler })`, defaults
+- **middy** — raw middy with exactly the middleware set funcy's lean default pipeline enables
+- **funcy** — `api({ parser: { request: ZodSchema }, handler })`, lean defaults
+- **funcy-http** — funcy + `defaultHttpPipeline()` (the batteries-included set)
 - **hono** — Hono + `hono/aws-lambda` adapter + `@hono/zod-validator`
 - **express** — Express + `@vendia/serverless-express` (the classic "framework on lambda" pattern)
 - **fastify** — Fastify + `serverless-http`
