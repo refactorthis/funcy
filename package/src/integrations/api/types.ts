@@ -67,8 +67,10 @@ export type ApiHandlerFunc<TTypes extends ApiTypes> = ({
 /**
  * Configuration options for funcy api handlers
  */
-export interface FuncyApiOptions<TTypes extends ApiTypes = ApiTypes>
-  extends FuncyOptions<TTypes['event'], ApiResultV2<TTypes['response']>> {
+export interface FuncyApiOptions<TTypes extends ApiTypes = ApiTypes> extends FuncyOptions<
+  TTypes['event'],
+  ApiResultV2<TTypes['response']>
+> {
   /**
    * The strongly-typed lambda function handler. This is where your code belongs.
    *

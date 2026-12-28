@@ -33,10 +33,10 @@ du -sk bench/next-app/.next/standalone
 - **middy** — raw middy with exactly the middleware set funcy's lean default pipeline enables
 - **funcy** — `api({ parser: { request: ZodSchema }, handler })`, lean defaults
 - **funcy-http** — funcy + `defaultHttpPipeline()` (the batteries-included set)
-- **hono** — Hono + `hono/aws-lambda` adapter + `@hono/zod-validator`
+- **hono** — Hono 5 + `@hono/aws-lambda` adapter + `@hono/zod-validator`
 - **express** — Express + `@vendia/serverless-express` (the classic "framework on lambda" pattern)
 - **fastify** — Fastify + `serverless-http`
-- **nest** — NestJS (express platform) + `@vendia/serverless-express`, app bootstrapped
+- **nest** — NestJS 12 (express 5 platform) + `@vendia/serverless-express`, app bootstrapped
   lazily on the first invocation (the standard pattern)
 
 ## Known funcy overhead

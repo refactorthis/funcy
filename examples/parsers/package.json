@@ -5,11 +5,11 @@
   "type": "module",
   "dependencies": {
     "@refactorthis/funcy": "workspace:^",
-    "yup": "^1.4.0",
-    "zod": "^4.0.0"
+    "yup": "^1.7.1",
+    "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@tsconfig/node20": "^20.1.4",
+    "@tsconfig/node20": "^20.1.11",
     "typescript": "^5.9.3"
   }
 }
