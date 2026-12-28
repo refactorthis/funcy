@@ -1,5 +1,5 @@
 import { Hono } from 'hono'
-import { handle } from 'hono/aws-lambda'
+import { handle } from '@hono/aws-lambda'
 import { zValidator } from '@hono/zod-validator'
 import { CreateCustomerRequest } from './task'
 
