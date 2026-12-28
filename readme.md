@@ -191,6 +191,51 @@ export const handler = api<{ request: MyRequest; authorizer: MyAuthorizer }>({
 })
 ```
 
+### Errors
+
+Errors return a consistent JSON shape, and the pipeline never leaks server internals:
+
+- **Client errors (4xx)** — e.g. request validation failures — return the error message
+  and details:
+
+```json
+{
+  "message": "Invalid Request",
+  "details": [{ "path": ["body", "name"], "message": "..." }]
+}
+```
+
+- **Server errors (5xx)** return no body by default. Validation details are logged, not
+  sent to the client; set `monitoring.logLevel: 'debug'` to include them in the response.
+
+For standards-based error responses, opt in to [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457):
+
+```typescript
+export const handler = api({
+  http: { errors: 'problem' },
+  // ...
+})
+```
+
+```json
+{
+  "type": "about:blank",
+  "title": "Bad Request",
+  "status": 400,
+  "detail": "Invalid Request",
+  "details": [{ "path": ["body", "name"], "message": "..." }]
+}
+```
+
+You can also hook every error before it is responded to (e.g. for external reporting):
+
+```typescript
+export const handler = api({
+  function: { onError: (error) => Sentry.captureException(error) },
+  // ...
+})
+```
+
 ### Examples
 
 Let's create CRUD handlers for the "Customer" domain, with request validation.

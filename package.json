@@ -64,7 +64,6 @@
     "@middy/http-content-encoding": "^7.9.2",
     "@middy/http-content-negotiation": "^7.9.2",
     "@middy/http-cors": "^7.9.2",
-    "@middy/http-error-handler": "^7.9.2",
     "@middy/http-event-normalizer": "^7.9.2",
     "@middy/http-header-normalizer": "^7.9.2",
     "@middy/http-json-body-parser": "^7.9.2",

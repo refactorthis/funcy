@@ -121,6 +121,17 @@ export interface FuncyApiOptions<TTypes extends ApiTypes = ApiTypes>
    */
   http?: {
     /**
+     * Error response format.
+     *
+     *  - 'json' (default): `{ statusCode, message }`
+     *  - 'problem': RFC 9457 Problem Details (`application/problem+json`)
+     *
+     * Server errors (5xx) never expose internals to the client in either mode;
+     * set `monitoring.logLevel: 'debug'` to include validation details.
+     */
+    errors?: 'json' | 'problem'
+
+    /**
      * CORS options
      *
      * WARN: ensure you override 'origin', as middy defaults to '*'
