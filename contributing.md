@@ -61,6 +61,19 @@ We follow the [Conventional Commits](https://www.conventionalcommits.org/) speci
 [optional footer(s)]
 ```
 
+Releases are automated via [semantic-release](https://semantic-release.org) on merge to `main`:
+
+| commit type                                 | release                                                      |
+| ------------------------------------------- | ------------------------------------------------------------ |
+| `fix:`                                      | patch                                                        |
+| `feat:`                                     | minor                                                        |
+| `feat!: ...` or `BREAKING CHANGE:` footer   | minor while pre-1.0 (0.x convention) — see `.releaserc.json` |
+| `docs:`, `chore:`, `test:`, `build:`, `ci:` | none                                                         |
+
+Internal tooling (benchmarks, CI, examples) must use `chore`/`build`/`test` — not `feat` — so it does not trigger a release or appear in user-facing release notes.
+
+When cutting 1.0.0, remove the `releaseRules` override from `.releaserc.json` so breaking changes resume releasing as major.
+
 ## Code Style and Linting
 
 We use ESLint and Prettier to maintain consistent code style. Before submitting a pull request, please ensure your code passes the linting and formatting checks.
