@@ -34,9 +34,10 @@
     "lint": "eslint --cache ./package && prettier --check .",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write --cache .",
-    "ci": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build",
+    "ci": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run typecheck:examples && pnpm run build",
     "prepare": "husky",
-    "commitlint": "commitlint --edit"
+    "commitlint": "commitlint --edit",
+    "typecheck:examples": "tsc -p examples/parsers --noEmit && tsc -p examples/function-url --noEmit && tsc -p examples/openapi --noEmit"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.4.0",

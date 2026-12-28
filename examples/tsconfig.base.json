@@ -1,0 +1,21 @@
+{
+  "extends": "@tsconfig/node20/tsconfig.json",
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "baseUrl": "..",
+    "paths": {
+      "@refactorthis/funcy": ["../package/index.ts"],
+      "@refactorthis/funcy/http-pipeline": ["../package/http-pipeline.ts"],
+      "@core": ["../package/src/core/index.ts"],
+      "@core/*": ["../package/src/core/*"],
+      "@api": ["../package/src/integrations/api/index.ts"],
+      "@api/*": ["../package/src/integrations/api/*"],
+      "@func": ["../package/src/integrations/func/index.ts"],
+      "@func/*": ["../package/src/integrations/func/*"]
+    }
+  }
+}

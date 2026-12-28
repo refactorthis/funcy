@@ -82,6 +82,30 @@ funcy also has a full middleware pipeline, allowing you to control things like C
 
 ![example image](docs/static/example-autocomplete.png)
 
+## Why funcy?
+
+funcy is deliberately small. It is **not** a framework — it is middy plus typed,
+declarative handlers. Where other tools fit, and where they don't:
+
+- **vs raw middy** — the same engine underneath (your middleware knowledge transfers
+  1:1), but request/response parsing and validation become declarative, every input and
+  output is strongly typed, and error responses are consistent. Cost over an equivalent
+  hand-rolled middy app: ~3% bundle size (see [benchmarks](#performance)).
+- **vs [hono](https://hono.dev)** — an excellent router if you want platform-portable
+  apps or many routes in one lambda. funcy is lambda-first: one typed handler per
+  function, response _output_ validation (rare everywhere), typed authorizer context
+  shared API-wide, and no adapter layer.
+- **vs express / fastify + serverless-http** — running a Node HTTP server inside a
+  lambda costs 3–4x the deployable size and 4–5x the init time of funcy, for routing
+  you usually don't need when each lambda is a single endpoint.
+- **vs nestjs** — a great choice when you want DI, class-based architecture and a
+  whole-app framework. When you don't, it's the heaviest option measured: 6x funcy's
+  bundle, 4x the init time, and a lazy bootstrap on every cold start.
+
+What funcy asks in return: schema libraries stay yours (zod v3/v4 or yup, duck-typed,
+no peer dependency), HTTP extras are opt-in via `defaultHttpPipeline` so unused
+middlewares never ship, and non-HTTP lambdas get the same treatment via `func()`.
+
 ## Getting Started
 
 ### Installation
