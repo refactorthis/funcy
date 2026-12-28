@@ -13,9 +13,14 @@ export const CreateCustomerRequest = z.object({
 
 export type CreateCustomer = z.infer<typeof CreateCustomerRequest>
 
-export const okResponse = (request: CreateCustomer) => ({
+/**
+ * The response deliberately reflects no user-provided strings: every framework
+ * returns the same non-echo shape, so the like-for-like comparison measures the
+ * framework, not string handling.
+ */
+export const okResponse = (age: number) => ({
   statusCode: 200,
-  body: JSON.stringify({ id: 'c-1', ...request }),
+  body: JSON.stringify({ id: 'c-1', ok: true, age }),
 })
 
 export const badRequestResponse = () => ({

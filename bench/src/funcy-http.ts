@@ -6,5 +6,5 @@ import { CreateCustomerRequest } from './task'
 export const handler = api({
   middleware: defaultHttpPipeline(),
   parser: { request: CreateCustomerRequest },
-  handler: ({ request }) => res.ok({ id: 'c-1', ...request }),
+  handler: ({ request }) => res.ok({ id: 'c-1', ok: true, age: request.age }),
 })

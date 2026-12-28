@@ -11,7 +11,7 @@ app.post('/customers', async (request, reply) => {
     reply.status(400).send({ message: 'Invalid Request' })
     return
   }
-  const response = okResponse(parsed.data)
+  const response = okResponse(parsed.data.age)
   reply.status(response.statusCode).send(JSON.parse(response.body))
 })
 
