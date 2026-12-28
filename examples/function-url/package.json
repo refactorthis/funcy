@@ -1,0 +1,14 @@
+{
+  "name": "@examples/function-url",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@refactorthis/funcy": "workspace:^",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@tsconfig/node20": "^20.1.4",
+    "typescript": "^5.9.3"
+  }
+}

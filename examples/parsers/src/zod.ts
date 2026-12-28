@@ -40,7 +40,8 @@ export const get = api({
     path: GetTodoPath,
     response: TodoResponse,
   },
-  handler: async ({ path }) => res.ok(path),
+  // response bodies are compile-time checked against the response schema
+  handler: async ({ path }) => res.ok({ id: path.id, title: 'todo' }),
 })
 
 export const list = api({
@@ -48,7 +49,13 @@ export const list = api({
     query: ListQuery,
     response: ListTodoResponse,
   },
-  handler: async ({ query }) => res.ok(query),
+  handler: async ({ query }) =>
+    res.ok({
+      items: [{ id: '1', title: 'todo' }],
+      ...query,
+      skip: query.skip ?? 0,
+      take: query.take ?? 10,
+    }),
 })
 
 export const remove = api({

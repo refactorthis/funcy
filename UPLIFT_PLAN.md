@@ -142,10 +142,21 @@ Goal: the "small and simple" claim becomes evidence.
       (1.4 KB, zero middleware bundled). Result (see bench): lean funcy 98.5 KB gzip /
       15.8 ms init vs raw middy 95.4 KB / 14.9 ms — **~3% overhead**, now smaller than
       hono; factory users pay only what they use (122.7 KB).
-- [ ] README uplift: "Why funcy?" section confronting the Hono question directly;
-      tighten prose; update outdated examples section.
-- [ ] Update examples: SST v3, plain Function URL example, zod-to-OpenAPI example.
-- [ ] Examples are excluded from root typecheck (pre-existing breakage) — fix them.
+- [x] README: added "Why funcy?" — positions against raw middy, hono, express/fastify
+      and nestjs using the measured numbers, states the trade-offs honestly.
+- [x] **Examples rebuilt and in CI** (`typecheck:examples` wired into `pnpm ci`):
+  - `parsers` (zod v4 + yup) — fixed: was unresolvable AND had handlers returning
+    bodies that violated their own response schemas (invisible before Phase 2's
+    compile-time response check — now the examples are correct);
+  - `function-url` (new) — smallest deployment story: one handler, esbuild bundle,
+    Function URL, no infra framework;
+  - `openapi` (new) — one set of zod schemas drives runtime validation, compile-time
+    types AND an OpenAPI 3.1 contract via zod v4's built-in `z.toJSONSchema()`
+    (zero extra dependencies);
+  - examples share `examples/tsconfig.base.json` mapping funcy's source (with its
+    `@core`/`@api`/`@func` aliases) so they typecheck against the real library.
+- [x] Removed stale `examples/sst-v2` (v2-era config, unverifiable here). An SST v3
+      example is tracked for later when it can be verified with a real deploy.
 
 ## Phase 5 — Release 1.0 (~0.5 day)
 
