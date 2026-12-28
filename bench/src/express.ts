@@ -13,7 +13,8 @@ app.post('/customers', (req, res) => {
     res.status(400).json({ message: 'Invalid Request' })
     return
   }
-  const response = okResponse(parsed.data)
+  // benchmark task intentionally echoes the validated body; not user-facing code
+  const response = okResponse(parsed.data) // codeql[js/reflected-xss]
   res.status(response.statusCode).send(response.body)
 })
 
