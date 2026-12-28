@@ -306,19 +306,21 @@ funcy is a thin wrapper around [middy.js](https://github.com/middyjs/middy). Mea
 (Node 26, esbuild bundles of the same zod-validated POST handler — see [bench/](./bench/README.md)
 for methodology and to reproduce):
 
-| handler                             | bundle (gzip)       | init (import) | invoke p99  |
-| ----------------------------------- | ------------------- | ------------- | ----------- |
-| raw handler                         | 91.5 KB             | 12.3 ms       | ~0 ms       |
-| raw middy (same middleware)         | 106.9 KB            | 16.4 ms       | 0.04 ms     |
-| **funcy**                           | **122.4 KB**        | **21.3 ms**   | **0.06 ms** |
-| hono (aws-lambda adapter)           | 101.8 KB            | 14.4 ms       | 0.15 ms     |
-| express + serverless-express        | 378.4 KB            | 36.0 ms       | 0.34 ms     |
-| next.js (route handler, standalone) | ~57.9 MB deployable | —             | —           |
+| handler                      | bundle (gzip) | init (import) | first invoke | warm p99    |
+| ---------------------------- | ------------- | ------------- | ------------ | ----------- |
+| raw handler                  | 91.5 KB       | 13.2 ms       | 0.6 ms       | ~0 ms       |
+| raw middy (same middleware)  | 106.9 KB      | 19.0 ms       | 1.5 ms       | 0.04 ms     |
+| **funcy**                    | **122.4 KB**  | **21.5 ms**   | **1.3 ms**   | **0.03 ms** |
+| hono (aws-lambda adapter)    | 101.8 KB      | 13.3 ms       | 15.4 ms      | 0.08 ms     |
+| fastify + serverless-http    | 286.7 KB      | 47.0 ms       | 6.1 ms       | 0.11 ms     |
+| express + serverless-express | 378.4 KB      | 36.6 ms       | 6.0 ms       | 0.14 ms     |
+| nestjs + serverless-express  | 533.2 KB      | 75.7 ms       | 11.0 ms      | 0.31 ms     |
 
 funcy costs ~10% more bundle than raw middy (its optional middlewares are statically
-imported even when disabled — see `bench/README.md`), and stays in the same order of
-magnitude as raw handlers and Hono. Full frameworks on Lambda cost 3–100x the deployable
-size. These are local proxies, not real Lambda cold starts — measure your own workload.
+imported even when disabled — see `bench/README.md`), and stays in the same weight class
+as raw handlers and Hono. Full frameworks on Lambda cost 3–6x the deployable size, 2–4x
+the init time, and bring heavier per-invocation overhead. These are local proxies, not
+real Lambda cold starts — measure your own workload.
 
 > NOTE: schema validation (zod) dominates the bundle for every contender; funcy's own
 > code is a few KB.
@@ -327,7 +329,6 @@ size. These are local proxies, not real Lambda cold starts — measure your own 
 
 - Support for other schema libraries
 - Verify support for legacy API Gateway proxy integration (< v2)
-- Performance test comparison with nest.js, raw lambda, etc.
 - Other lambda integrations (s3, dynamo, etc)
 - hateoas middleware
 - router middleware for proxy+ calls

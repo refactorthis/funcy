@@ -117,14 +117,16 @@ Goal: the "small and simple" claim becomes evidence.
 
 - [x] **Benchmark harness in `bench/`** (Node 26, esbuild bundles, same zod-validated POST
       task for every contender): bundle size raw+gzip, init time (fresh-process import —
-      cold-start proxy), warm invoke p50/p99 (n=200). Contenders: raw handler, raw middy
-      (identical middleware set), funcy, hono (aws-lambda adapter + zod-validator),
-      express + serverless-express, and next.js (standalone deployable size only —
-      different execution model). Honest limitations documented in `bench/README.md`:
-      these are local proxies, not real Lambda cold starts.
+      cold-start proxy), first invoke (includes lazy bootstrap — where Nest's cost lands),
+      warm invoke p50/p99 (n=200). Contenders: raw handler, raw middy (identical
+      middleware set), funcy, hono (aws-lambda adapter + zod-validator), express +
+      serverless-express, fastify + serverless-http, and nestjs + serverless-express
+      (lazy bootstrap). Honest limitations documented in `bench/README.md`: these are
+      local proxies, not real Lambda cold starts.
 - [x] **Results are in the README Performance section** (real numbers, methodology link).
-      Headline: funcy 122.4 KB gzip / 21.3 ms init / 0.06 ms p99 vs raw handler
-      91.5 KB / 12.3 ms; hono 101.8 KB; express 378.4 KB; next.js ~57.9 MB deployable.
+      Headline: funcy 122.4 KB gzip / 21.5 ms init / 0.03 ms p99 vs raw handler
+      91.5 KB / 13.2 ms; hono 101.8 KB; fastify 286.7 KB; express 378.4 KB;
+      nestjs 533.2 KB gzip / 75.7 ms init / 11 ms first invoke.
 - [x] Honest finding recorded: funcy statically imports every optional middleware
       (~10% bundle over raw middy) — trimming the default import set is a tracked
       improvement.

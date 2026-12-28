@@ -5,5 +5,3 @@ dist
 .eslintcache
 .aider.*
 bench/dist
-bench/next-app/.next
-bench/next-app/node_modules
