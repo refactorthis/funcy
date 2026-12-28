@@ -6,11 +6,12 @@ yourself before drawing conclusions.
 
 ## What is measured
 
-| metric | what it is                                                                                 | what it is NOT                                                  |
-| ------ | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| bundle | esbuild bundle of the handler (minified, platform=node, `@aws-sdk/*` external), raw + gzip | not a full `node_modules` zip                                   |
-| init   | time for a fresh `node` process to import the bundled handler                              | not a real lambda cold start (no network, no runtime bootstrap) |
-| invoke | warm in-process invocations of the sample POST event (p50/p99, n=200)                      | not a full round-trip through API Gateway                       |
+| metric       | what it is                                                                                                    | what it is NOT                                                  |
+| ------------ | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| bundle       | esbuild bundle of the handler (minified, platform=node, `@aws-sdk/*` external), raw + gzip                    | not a full `node_modules` zip                                   |
+| init         | time for a fresh `node` process to import the bundled handler                                                 | not a real lambda cold start (no network, no runtime bootstrap) |
+| invoke       | warm in-process invocations of the sample POST event (p50/p99, n=200)                                         | not a full round-trip through API Gateway                       |
+| first invoke | the first handler call in that fresh process — includes any lazy bootstrap (e.g. Nest's `NestFactory.create`) | not a real lambda cold start                                    |
 
 All handlers implement the same task: validate a JSON body against a zod schema,
 return a typed response, reject invalid input with 400.
@@ -18,7 +19,7 @@ return a typed response, reject invalid input with 400.
 ## Running
 
 ```sh
-# handler benchmarks (raw, middy, funcy, hono, express)
+# handler benchmarks (raw, middy, funcy, hono, express, fastify, nest)
 pnpm --filter @refactorthis/funcy-bench bench
 
 # next.js deployable size (slow: runs `next build`)
@@ -33,8 +34,9 @@ du -sk bench/next-app/.next/standalone
 - **funcy** — `api({ parser: { request: ZodSchema }, handler })`, defaults
 - **hono** — Hono + `hono/aws-lambda` adapter + `@hono/zod-validator`
 - **express** — Express + `@vendia/serverless-express` (the classic "framework on lambda" pattern)
-- **next.js** — App Router route handler, `output: 'standalone'` (deployable artifact size only;
-  Next is a server framework with a different execution model, so init/invoke are not comparable)
+- **fastify** — Fastify + `serverless-http`
+- **nest** — NestJS (express platform) + `@vendia/serverless-express`, app bootstrapped
+  lazily on the first invocation (the standard pattern)
 
 ## Known funcy overhead
 

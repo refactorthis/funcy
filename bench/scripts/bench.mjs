@@ -25,10 +25,21 @@ const benchRoot = path.resolve(here, '..')
 const outDir = path.join(benchRoot, 'dist')
 mkdirSync(outDir, { recursive: true })
 
-const TARGETS = ['raw', 'middy', 'funcy', 'hono', 'express']
+const TARGETS = ['raw', 'middy', 'funcy', 'hono', 'express', 'fastify', 'nest']
 
 const RUNS_INIT = 15
 const RUNS_INVOKE = 200
+
+// optional runtime deps that frameworks dynamically import; they must stay external
+const EXTRA_EXTERNALS = {
+  nest: [
+    'class-validator',
+    'class-transformer',
+    '@nestjs/websockets/*',
+    '@nestjs/microservices/*',
+    '@nestjs/microservices',
+  ],
+}
 
 const bundle = async (name) => {
   // cjs: several middy dependencies require node builtins at runtime, which the
@@ -42,7 +53,7 @@ const bundle = async (name) => {
     platform: 'node',
     format: 'cjs',
     target: 'node20',
-    external: ['@aws-sdk/*', 'aws-sdk'],
+    external: ['@aws-sdk/*', 'aws-sdk', ...(EXTRA_EXTERNALS[name] ?? [])],
     sourcemap: false,
     logLevel: 'silent',
     metafile: true,
@@ -90,6 +101,11 @@ const measureInvoke = async (outfile, name, runs = RUNS_INVOKE) => {
       body: JSON.stringify({ name: 'Ada Lovelace', age: 36 }),
     })
     const ctx = { callbackWaitsForEmptyEventLoop: false, getRemainingTimeInMillis: () => 30000 }
+    // cold first invoke (includes any lazy bootstrap, e.g. Nest)
+    const coldStart = performance.now()
+    const cold = await handler(makeEvent(), ctx)
+    const coldMs = performance.now() - coldStart
+    if (cold.statusCode !== 200) throw new Error('unexpected cold status ' + cold.statusCode)
     // warmup
     for (let i = 0; i < 10; i++) await handler(makeEvent(), ctx)
     const durations = []
@@ -99,7 +115,7 @@ const measureInvoke = async (outfile, name, runs = RUNS_INVOKE) => {
       durations.push(performance.now() - t0)
       if (response.statusCode !== 200) throw new Error('unexpected status ' + response.statusCode)
     }
-    process.stdout.write(JSON.stringify(durations))
+    process.stdout.write(JSON.stringify({ cold: coldMs, durations }))
   `
   // bundle task.js helpers too (esm import of TS won't work in plain node)
   const result = spawnSync(process.execPath, ['--input-type=module', '-e', script], {
@@ -109,8 +125,9 @@ const measureInvoke = async (outfile, name, runs = RUNS_INVOKE) => {
   if (result.status !== 0) {
     throw new Error(`invoke probe failed for ${name}: ${result.stderr}`)
   }
-  const durations = JSON.parse(result.stdout)
+  const { cold, durations } = JSON.parse(result.stdout)
   return {
+    cold,
     p50: percentile(durations, 50),
     p99: percentile(durations, 99),
     mean: durations.reduce((a, b) => a + b, 0) / durations.length,
@@ -144,15 +161,11 @@ for (const name of TARGETS) {
 const base = results[0]
 const fmtRel = (v, b) => `${ms(v)} (${(v / b).toFixed(1)}x)`
 
-console.log(
-  '\n| handler | bundle | gzip | init (import) | init (process) | invoke p50 | invoke p99 |',
-)
+console.log('\n| handler | bundle | gzip | init (import) | cold invoke | invoke p50 | invoke p99 |')
 console.log('| --- | --- | --- | --- | --- | --- | --- |')
 for (const r of results) {
   console.log(
-    `| ${r.name} | ${kb(r.bytes)} | ${kb(r.gzipBytes)} | ${ms(r.init.inProcessMedian)} | ${ms(
-      r.init.wallMedian,
-    )} | ${fmtRel(r.invoke.p50, 1)} | ${fmtRel(r.invoke.p99, 1)} |`,
+    `| ${r.name} | ${kb(r.bytes)} | ${kb(r.gzipBytes)} | ${ms(r.init.inProcessMedian)} | ${ms(r.invoke.cold)} | ${fmtRel(r.invoke.p50, 1)} | ${fmtRel(r.invoke.p99, 1)} |`,
   )
 }
 
