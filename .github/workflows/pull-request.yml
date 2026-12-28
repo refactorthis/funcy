@@ -14,6 +14,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          # full history: the commitlint step inspects the whole PR commit range
+          fetch-depth: 0
       - uses: pnpm/action-setup@v4
         with:
           version: 10
