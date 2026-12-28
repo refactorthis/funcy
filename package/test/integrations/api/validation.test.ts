@@ -185,6 +185,33 @@ describe('validation::response', () => {
 
     const response = await fn(event, ctx())
     expect(response.statusCode).toBe(500)
+    // server errors do not leak validation details by default
+    expect(response.body).toBeUndefined()
+  })
+
+  it('should expose validation details on 500 only in debug mode', async () => {
+    const debugFn = api({
+      monitoring: { logLevel: 'debug' },
+      parser: {
+        request: z.object({ id: z.number() }),
+        response: z.object({
+          id: z.string(),
+          title: z.string(),
+          due: z.date(),
+        }),
+      },
+      handler: () => res.ok({ id: '1', title: 'todo', nope: true } as any),
+    })
+
+    const event: APIGatewayProxyEventV2 = {
+      ...events.payloadV2,
+      body: JSON.stringify({
+        id: 1,
+      }),
+    }
+
+    const response = await debugFn(event, ctx())
+    expect(response.statusCode).toBe(500)
     expect(JSON.parse(response.body as unknown as string)).toMatchObject({
       message: 'Response object failed validation',
       details: expect.any(Array),

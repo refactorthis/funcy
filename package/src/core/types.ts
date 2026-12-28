@@ -82,10 +82,29 @@ export interface FuncyOptions<TEvent = any, TResult = any> {
     middleware?: middy.MiddlewareObj<TEvent, TResult>[]
 
     /**
-     * Error handler
-     * // TODO
+     * Error handler hook.
+     *
+     * Called with the raw error before any error response is built or logged —
+     * useful for reporting to an external service (e.g. Sentry).
+     *
+     * @example
+     * ```typescript
+     * function: {
+     *   onError: (error) => Sentry.captureException(error)
+     * }
+     * ```
      */
     onError?: (error: any) => void
+
+    /**
+     * Early response factory for lambda timeouts.
+     *
+     * When set, middy's `timeoutEarlyResponse` is enabled and this factory builds the
+     * response returned when the function is about to time out. The api integration
+     * defaults to returning HTTP 408 (with a warn log); non-http integrations default
+     * to none (the runtime handles the timeout).
+     */
+    timeoutResponse?: () => unknown
   }
 }
 

@@ -19,8 +19,19 @@ export const createPipeline = <TOptions extends FuncyOptions>(
 
   const pipe = middy({
     ...(opts?.monitoring?.enableProfiling ? profiler({ logger }) : {}),
-    timeoutEarlyResponse: () => ({ statusCode: 408 }),
+    ...(opts?.function?.timeoutResponse ?
+      { timeoutEarlyResponse: opts.function.timeoutResponse }
+    : {}),
   })
+
+  if (opts?.function?.onError) {
+    const onErrorHook = opts.function.onError
+    pipe.use({
+      onError: async (request) => {
+        onErrorHook(request.error)
+      },
+    })
+  }
 
   pipe.use(warmupMiddleware(opts?.function?.warmup))
 

@@ -87,19 +87,29 @@ Goal: inference is airtight and _proven_, with an escape hatch.
       propagates a `path` option.
 - [x] CI green: lint + strict typecheck (incl. type tests) + 40 runtime tests + build.
 
-## Phase 3 — Error & observability surface (~1–2 days)
+## Phase 3 — Error & observability surface (~1-2 days) — DONE
 
 Goal: errors and logs that feel designed, not defaulted.
 
-- [ ] Structured error shape: consistent `{ message, details }` body for validation failures.
-- [ ] Optional **Problem Details** responses (RFC 9457, `application/problem+json`) — small,
-      differentiating, opt-in via `http.errors: 'problem' | 'json'`.
-- [ ] **Don't leak schema details in prod by default**: `expose: true` on validation 500s is
-      currently unconditional. Gate behind an option (default: details only in `logLevel: 'debug'`).
-- [ ] Implement the `onError` hook (currently a `// TODO` in `core/types.ts`).
-- [ ] Make `timeoutEarlyResponse` (408) configurable and logged, not silent.
-- [ ] Keep monitoring options as-is; they're well-designed. Only change: logger is now a plain
-      value (see Phase 1), so `monitoring.logger?: Logger | (() => Logger)`.
+- [x] **Replaced @middy/http-error-handler with funcy's own errors middleware**
+      (`errors.mware.ts`) — one code path for both formats, one less dependency:
+  - 'json' (default): byte-for-byte backwards-compatible body shape (`{ message, details }`
+    for validation errors, raw message otherwise; generic 500 with no internals for
+    unexpected errors).
+  - 'problem': RFC 9457 Problem Details (`application/problem+json`) with
+    `type`/`title`/`status`/`detail`/`details`; opt in via `http.errors: 'problem'`.
+- [x] **No more unconditional detail leak**: response-validation 500s now omit the body
+      by default (`expose: true` was previously unconditional); validation details appear
+      in the response only with `monitoring.logLevel: 'debug'`. They are always logged.
+- [x] Validator attaches structured `details` to the HttpError (middy's `createError`
+      drops unknown option properties — discovered and documented in code).
+- [x] **`onError` hook implemented** (was a `TODO`): called with the raw error before any
+      response is built or logged — for external reporting (Sentry etc.).
+- [x] **Timeout response is configurable** (`function.timeoutResponse`): the api
+      integration defaults to 408 _with a warn log_ (previously silent); the non-http
+      `func()` integration no longer wrongly returns an HTTP 408 object (latent bug).
+- [x] New tests: `errors.test.ts` (json shape, problem format, detail hiding, onError
+      hook); validation tests updated for the secure default; 48 runtime tests green.
 
 ## Phase 4 — Docs, examples, proof (~2 days)
 

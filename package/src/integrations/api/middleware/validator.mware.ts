@@ -33,8 +33,13 @@ const detailize = (source: string, error: any): any => {
 export default <TTypes extends ApiTypes>(opts?: {
   parser?: ApiParser<TTypes>
   logger?: Logger
+  /**
+   * When false (the default), 500 response-validation errors do not expose validation
+   * details to the client — they remain visible in the logs.
+   */
+  exposeDetails?: boolean
 }): Required<Pick<MiddlewareObj<APIGatewayProxyEventV2, any>, 'before' | 'after'>> => {
-  const { parser, logger } = { ...defaults, ...opts }
+  const { parser, logger, exposeDetails } = { ...defaults, ...opts }
 
   return {
     before: async (req) => {
@@ -57,16 +62,10 @@ export default <TTypes extends ApiTypes>(opts?: {
           }
         }
       } catch (error: any) {
-        throw createError(
-          400,
-          JSON.stringify({
-            message: 'Invalid Request',
-            details: detailize(error.source, error),
-          }),
-          {
-            cause: error,
-          },
-        )
+        // NOTE: HttpError only consumes `expose` from options; attach `details` ourselves
+        const httpError = createError(400, 'Invalid Request', { cause: error })
+        httpError.details = detailize(error.source, error)
+        throw httpError
       }
     },
     after: async (
@@ -83,17 +82,12 @@ export default <TTypes extends ApiTypes>(opts?: {
         }
 
         if (parser.validateResponses === 'error') {
-          throw createError(
-            500,
-            JSON.stringify({
-              message: 'Response object failed validation',
-              details: detailize('response', error),
-            }),
-            {
-              cause: error,
-              expose: true, // TODO do we want to expose these details?
-            },
-          )
+          const httpError = createError(500, 'Response object failed validation', {
+            cause: error,
+            expose: exposeDetails === true,
+          })
+          httpError.details = detailize('response', error)
+          throw httpError
         }
 
         throw error

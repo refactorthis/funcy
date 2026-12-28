@@ -26,9 +26,6 @@ importers:
       '@middy/http-cors':
         specifier: ^7.9.2
         version: 7.9.2
-      '@middy/http-error-handler':
-        specifier: ^7.9.2
-        version: 7.9.2
       '@middy/http-event-normalizer':
         specifier: ^7.9.2
         version: 7.9.2
@@ -1272,10 +1269,6 @@ packages:
 
   '@middy/http-cors@7.9.2':
     resolution: {integrity: sha512-5LynG6ilae8X5tDdPBpZV3P6qzhAwaJK71JDjFwsN346vG+JHw3ZQEG36O9idz/K3S642e2evT0xcig/ro9ebw==}
-    engines: {node: '>=22'}
-
-  '@middy/http-error-handler@7.9.2':
-    resolution: {integrity: sha512-f3BFDG34COt6bqt0CTW0T2ZEORjCObNhpbJWU3sTRZ8DQwGynz/kBep6xO2yswLu3+8nbqqKSEdxUKCjsj874g==}
     engines: {node: '>=22'}
 
   '@middy/http-event-normalizer@7.9.2':
@@ -7078,10 +7071,6 @@ snapshots:
       negotiator: 1.1.0
 
   '@middy/http-cors@7.9.2':
-    dependencies:
-      '@middy/util': 7.9.2
-
-  '@middy/http-error-handler@7.9.2':
     dependencies:
       '@middy/util': 7.9.2
 
