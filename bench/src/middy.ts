@@ -34,5 +34,5 @@ export const handler = middy()
     const parsed = CreateCustomerRequest.safeParse(event.body)
     if (!parsed.success) return badRequestResponse()
 
-    return okResponse(parsed.data)
+    return okResponse(parsed.data.age)
   })

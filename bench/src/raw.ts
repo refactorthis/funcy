@@ -16,5 +16,5 @@ export const handler = async (event: APIGatewayProxyEventV2) => {
   const parsed = CreateCustomerRequest.safeParse(body)
   if (!parsed.success) return badRequestResponse()
 
-  return okResponse(parsed.data)
+  return okResponse(parsed.data.age)
 }
