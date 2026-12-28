@@ -26,6 +26,7 @@
 ## funcy
 
 - [funcy](#funcy)
+- [Why funcy?](#why-funcy)
 - [Introduction](#introduction)
   - [Preview](#preview)
 - [Getting Started](#getting-started)
