@@ -14,11 +14,16 @@ export interface Logger {
 }
 
 /**
- * Funcy common options
+ * Funcy common options — shared by every integration (`api()`, `func()`).
+ *
+ * Three flat concerns:
+ *  - `monitoring` — observability
+ *  - `function`   — lambda runtime concerns (warmup, onError, timeouts)
+ *  - `middleware` — pipeline composition (runs after funcy's core, before validation)
  */
 export interface FuncyOptions<TEvent = any, TResult = any> {
   /**
-   * Logging, Profiling & Metrics options
+   * Logging & profiling options
    */
   monitoring?: {
     /**
@@ -42,20 +47,6 @@ export interface FuncyOptions<TEvent = any, TResult = any> {
      * @default false
      */
     enableProfiling?: boolean
-
-    /**
-     * Options for Cloudwatch Metrics. This will enable context.metrics in your handler.
-     *
-     * See https://middy.js.org/docs/middlewares/cloudwatch-metrics
-     * @example
-     * ```typescript
-     * cloudwatchMetrics: {
-     *   namespace: 'my-application-namespace'
-     * }
-     * ```
-     * @default false
-     */
-    cloudWatchMetrics?: CloudwatchMetricsOptions | false
   }
 
   /**
@@ -69,17 +60,6 @@ export interface FuncyOptions<TEvent = any, TResult = any> {
      * @deprecated use provisioned concurrency instead
      */
     warmup?: WarmupOptions
-
-    /**
-     * Custom extensions to the middy pipeline.
-     *
-     * funcy already handles best practice middleware by default.
-     * This property allows you to add your own custom middy.js middleware
-     * to the pipeline.
-     *
-     * See https://middy.js.org/ for more information
-     */
-    middleware?: middy.MiddlewareObj<TEvent, TResult>[]
 
     /**
      * Error handler hook.
@@ -106,6 +86,20 @@ export interface FuncyOptions<TEvent = any, TResult = any> {
      */
     timeoutResponse?: () => unknown
   }
+
+  /**
+   * Custom middleware added to the pipeline.
+   *
+   * Middleware runs after funcy's core middlewares (parsing, serialization) and
+   * before funcy's validation and error handling.
+   *
+   * For a batteries-included HTTP pipeline (CORS, security headers, form data
+   * support, compression, metrics), import `defaultHttpPipeline` from
+   * `@refactorthis/funcy/http-pipeline`.
+   *
+   * See https://middy.js.org/ for more information
+   */
+  middleware?: middy.MiddlewareObj<TEvent, TResult>[]
 }
 
 interface WarmupOptions {
@@ -113,7 +107,10 @@ interface WarmupOptions {
   onWarmup?: (event: any) => void
 }
 
-interface CloudwatchMetricsOptions {
+/**
+ * Options for @middy/cloudwatch-metrics, used by `defaultHttpPipeline`.
+ */
+export interface CloudwatchMetricsOptions {
   namespace?: string
   dimensions?: Array<Record<string, string>>
 }

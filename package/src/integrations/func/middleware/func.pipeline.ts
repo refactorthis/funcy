@@ -6,6 +6,6 @@ export default <TEvent, TResult, TContext extends Context>(
   opts: FuncOptions<TEvent, TResult, TContext>,
 ) => {
   return createPipeline((pipe) => {
-    if (opts?.function?.middleware) opts?.function?.middleware.forEach((p) => pipe.use(p))
+    if (opts?.middleware) opts?.middleware.forEach((p) => pipe.use(p))
   }, opts)
 }

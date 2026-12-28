@@ -9,22 +9,36 @@ const defaults: Omit<FuncyApiOptions, 'handler'> = {
   parser: {
     validateResponses: 'error',
   },
-  http: {
-    content: {
-      request: {
-        availableMediaTypes: ['application/json'],
-      },
-      response: {
-        serializers: [
-          {
-            regex: /^application\/json$/,
-            serializer: ({ body }) => JSON.stringify(body),
-          },
-        ],
-        defaultContentType: 'application/json',
-      },
-    },
-  },
+}
+
+/**
+ * Migration guards: fail loudly with instructions instead of silently ignoring
+ * configuration that moved (or can no longer be honored) in the lean-pipeline design.
+ */
+const assertNoDeprecatedOptions = (opts: any) => {
+  if (opts?.function?.middleware !== undefined) {
+    throw new Error(
+      '[funcy] `function.middleware` moved to the top level: use `middleware: [...]` ' +
+        "(or `defaultHttpPipeline` from '@refactorthis/funcy/http-pipeline').",
+    )
+  }
+  if (opts?.http !== undefined) {
+    const kept = Object.keys(opts.http)
+    if (kept.some((k) => k !== 'errors')) {
+      throw new Error(
+        '[funcy] http cors/security/encoding/content options moved: import ' +
+          "{ defaultHttpPipeline } from '@refactorthis/funcy/http-pipeline' and pass it " +
+          'as `middleware`. Only `http.errors` remains on the api options.',
+      )
+    }
+  }
+  if (opts?.monitoring?.cloudWatchMetrics !== undefined) {
+    throw new Error(
+      '[funcy] `monitoring.cloudWatchMetrics` moved: enable it on ' +
+        '`defaultHttpPipeline({ cloudWatchMetrics: ... })` or pass ' +
+        '@middy/cloudwatch-metrics directly via `middleware`.',
+    )
+  }
 }
 
 /**
@@ -49,6 +63,7 @@ const defaults: Omit<FuncyApiOptions, 'handler'> = {
 export const createApi = <TApiTypes extends ApiTypes = ApiTypes>(
   apiOpts?: Omit<FuncyApiOptions<TApiTypes>, 'handler'>,
 ) => {
+  assertNoDeprecatedOptions(apiOpts)
   apiOpts = deepMerge({}, defaults, apiOpts)
 
   /**
@@ -71,8 +86,10 @@ export const createApi = <TApiTypes extends ApiTypes = ApiTypes>(
     opts: FuncyApiOptions<THandlerTypes & Pick<TApiTypes, 'authorizer' | 'event'>>,
   ) => {
     type TTypes = THandlerTypes & Pick<TApiTypes, 'authorizer' | 'event'>
+    assertNoDeprecatedOptions(opts)
     const userHandler = opts.handler
     const merged: FuncyApiOptions<TTypes> = deepMerge({}, apiOpts, opts)
+    assertNoDeprecatedOptions(merged)
 
     return pipeline<TTypes>(merged).handler((ev, context) => {
       const event = ev as APIGatewayProxyEventV2

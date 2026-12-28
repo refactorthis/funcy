@@ -25,7 +25,7 @@ const benchRoot = path.resolve(here, '..')
 const outDir = path.join(benchRoot, 'dist')
 mkdirSync(outDir, { recursive: true })
 
-const TARGETS = ['raw', 'middy', 'funcy', 'hono', 'express', 'fastify', 'nest']
+const TARGETS = ['raw', 'middy', 'funcy', 'funcy-http', 'hono', 'express', 'fastify', 'nest']
 
 const RUNS_INIT = 15
 const RUNS_INVOKE = 200

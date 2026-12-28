@@ -1,5 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { api, res } from '@api'
+import cloudWatchMetricsMiddleware from '@middy/cloudwatch-metrics'
+import { defaultHttpPipeline } from '../../../src/integrations/api/http-pipeline'
 import * as events from '../../mocks/api-proxy-events'
 import { ctx } from '../../mocks/lambda-context'
 import { logger } from '../../mocks/logger.mock'
@@ -15,12 +17,15 @@ describe('pipeline', () => {
     expect(r1.headers?.['X-Powered-By']).toBe('myserver')
 
     // with the security middleware, identifying headers are stripped by default (middy v7)
-    const enabled = api({ http: { security: {} }, handler })
+    const enabled = api({ middleware: defaultHttpPipeline({ security: {} }), handler })
     const r2 = await enabled({ ...events.payloadV2 }, ctx())
     expect(r2.headers?.['X-Powered-By']).toBeUndefined()
 
     // opting out of poweredBy stripping preserves them
-    const preserved = api({ http: { security: { poweredBy: false } }, handler })
+    const preserved = api({
+      middleware: defaultHttpPipeline({ security: { poweredBy: false } }),
+      handler,
+    })
     const r3 = await preserved({ ...events.payloadV2 }, ctx())
     expect(r3.headers?.['X-Powered-By']).toBe('myserver')
   })
@@ -54,7 +59,7 @@ describe('pipeline', () => {
     expect(JSON.parse(r1.body as unknown as string).metrics).toBeUndefined()
 
     const enabled = api({
-      monitoring: { cloudWatchMetrics: { namespace: 'my-namespace' } },
+      middleware: [cloudWatchMetricsMiddleware({ namespace: 'my-namespace' })],
       handler: ({ context }) => {
         return res.ok({ metrics: !!context.metrics })
       },
@@ -67,7 +72,7 @@ describe('pipeline', () => {
   it('should add extra middleware to the pipeline if specified', async () => {
     const middleware = { before: vi.fn() }
     const fn = api({
-      function: { middleware: [middleware] },
+      middleware: [middleware],
       handler: () => res.ok(),
     })
 
@@ -82,7 +87,7 @@ describe('pipeline', () => {
     expect(r1.headers?.['Access-Control-Allow-Origin']).toBeUndefined()
 
     const enabled = api({
-      http: { cors: { origin: 'web.mysite.com' } },
+      middleware: defaultHttpPipeline({ cors: { origin: 'web.mysite.com' } }),
       handler: () => res.ok(),
     })
 

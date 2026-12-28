@@ -2,7 +2,6 @@ import middy from '@middy/core'
 import errorLoggerMiddleware from '@middy/error-logger'
 import inputOutputLoggerMiddleware from '@middy/input-output-logger'
 import warmupMiddleware from '@middy/warmup'
-import cloudWatchMetricsMiddleware from '@middy/cloudwatch-metrics'
 import { FuncyOptions } from '../types'
 import { profiler } from '@core'
 
@@ -37,9 +36,6 @@ export const createPipeline = <TOptions extends FuncyOptions>(
 
   if (opts?.monitoring?.logLevel === 'debug')
     pipe.use(inputOutputLoggerMiddleware({ logger: logger.debug }))
-
-  if (opts?.monitoring?.cloudWatchMetrics)
-    pipe.use(cloudWatchMetricsMiddleware(opts?.monitoring?.cloudWatchMetrics))
 
   pipeline(pipe, opts)
 
