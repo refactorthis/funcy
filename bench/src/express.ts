@@ -13,8 +13,7 @@ app.post('/customers', (req, res) => {
     res.status(400).json({ message: 'Invalid Request' })
     return
   }
-  const response = okResponse(parsed.data.age)
-  res.status(response.statusCode).send(response.body)
+  res.status(200).json({ id: 'c-1', ok: true, age: parsed.data.age })
 })
 
 export const handler = serverlessExpress({ app })

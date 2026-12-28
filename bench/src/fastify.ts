@@ -11,8 +11,7 @@ app.post('/customers', async (request, reply) => {
     reply.status(400).send({ message: 'Invalid Request' })
     return
   }
-  const response = okResponse(parsed.data.age)
-  reply.status(response.statusCode).send(JSON.parse(response.body))
+  reply.status(200).send({ id: 'c-1', ok: true, age: parsed.data.age })
 })
 
 let cached: ReturnType<typeof serverlessHttp> | undefined
